@@ -58,3 +58,14 @@ def test_price_range_is_inclusive_at_both_ends(db_session: Session):
     assert search(db_session, min_price=Decimal("20")) == ["P20", "P30"]
     assert search(db_session, max_price=Decimal("20")) == ["P10", "P20"]
     assert search(db_session, min_price=Decimal("15"), max_price=Decimal("25")) == ["P20"]
+
+
+def test_date_range_is_inclusive_at_both_ends(db_session: Session):
+    repository = EventRepository(db_session)
+    for days in (1, 2, 3):
+        repository.add(build_event(code=f"D{days}", starts_at=NOW + timedelta(days=days)))
+    second_day = NOW + timedelta(days=2)
+
+    assert search(db_session, date_from=second_day) == ["D2", "D3"]
+    assert search(db_session, date_to=second_day) == ["D1", "D2"]
+    assert search(db_session, date_from=second_day, date_to=second_day) == ["D2"]
