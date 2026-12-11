@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import sessionmaker
 
+from app.api.auth import router as auth_router
 from app.api.errors import register_exception_handlers
 from app.api.health import router as health_router
 from app.core.clock import Clock, SystemClock
@@ -38,4 +39,5 @@ def create_app(
     )
     register_exception_handlers(app)
     app.include_router(health_router)
+    app.include_router(auth_router)
     return app
