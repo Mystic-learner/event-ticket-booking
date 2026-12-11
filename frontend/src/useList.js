@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { request } from './api'
 import { useAuth } from './auth'
 
@@ -7,14 +7,20 @@ export function useList(path) {
   const [items, setItems] = useState(null)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const latest = useRef(0)
 
-  const load = useCallback(
-    () =>
-      request(path, { token })
-        .then(setItems)
-        .catch((failure) => setError(failure.message)),
-    [path, token],
-  )
+  // Only the most recent load may update the screen, so a slow older response cannot overwrite a newer one.
+  const load = useCallback(() => {
+    latest.current += 1
+    const mine = latest.current
+    return request(path, { token })
+      .then((data) => {
+        if (mine === latest.current) setItems(data)
+      })
+      .catch((failure) => {
+        if (mine === latest.current) setError(failure.message)
+      })
+  }, [path, token])
 
   useEffect(() => {
     setError('')
