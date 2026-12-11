@@ -1,10 +1,14 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { availabilityBadge, formatDate, formatPrice } from '../format'
 import { iconFor, seedFor, themeFor } from '../theme'
-import { inputClass, primaryButton } from '../ui'
+import { primaryButton } from '../ui'
 import Icon from './Icon'
 
+const stepButton =
+  'grid h-10 w-10 place-items-center text-lg font-bold text-fg transition hover:bg-surface disabled:cursor-not-allowed disabled:opacity-30'
+
 export default function EventCard({ event, onBook, children }) {
+  const inputId = useId()
   const [tickets, setTickets] = useState('1')
   const date = new Date(event.starts_at)
   const started = date <= new Date()
@@ -18,47 +22,58 @@ export default function EventCard({ event, onBook, children }) {
   const total = count >= 1 ? formatPrice(count * event.price) : null
   const dot = soldOut ? 'bg-red-500' : badge ? 'bg-amber-500' : 'bg-emerald-500'
 
+  function step(by) {
+    const current = Number(tickets) || 1
+    setTickets(String(Math.min(event.seats_available, Math.max(1, current + by))))
+  }
+
   function submit(submitted) {
     submitted.preventDefault()
     onBook(event, count)
   }
 
   return (
-    <article className="group flex flex-col">
+    <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
       <div
-        className={`relative aspect-[3/4] overflow-hidden rounded-3xl bg-linear-to-br ${theme.banner} shadow-lg transition duration-300 group-hover:-translate-y-1 group-hover:shadow-2xl ${unavailable ? 'opacity-70 grayscale' : ''}`}
+        className={`relative aspect-[16/10] overflow-hidden bg-linear-to-br ${theme.banner} ${unavailable ? 'opacity-70 grayscale' : ''}`}
       >
         <div
-          className="absolute h-56 w-56 rounded-full bg-white/15"
-          style={{ left: `${seed % 50}%`, top: `${-10 + (seed % 30)}%` }}
+          className="absolute h-40 w-40 rounded-full bg-white/10"
+          style={{ left: `${seed % 55}%`, top: `${-30 + (seed % 25)}%` }}
         />
         <div
-          className="absolute h-40 w-40 rounded-full bg-black/15"
-          style={{ right: `${(seed * 3) % 40}%`, bottom: `${20 + (seed % 25)}%` }}
+          className="absolute h-28 w-28 rounded-full bg-black/20"
+          style={{ right: `${(seed * 3) % 45}%`, bottom: `${-10 + (seed % 20)}%` }}
         />
         <Icon
           name={iconFor(event.category)}
-          className="absolute right-4 top-1/3 h-40 w-40 text-white/25 transition duration-300 group-hover:rotate-6 group-hover:scale-110"
+          className="absolute -right-3 top-3 h-32 w-32 text-white/20 transition duration-300 group-hover:rotate-6 group-hover:scale-110"
         />
-        <div className="absolute left-4 top-4 rounded-2xl bg-white px-3 py-2 text-center shadow-lg">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-rose-600">
+        <div className="absolute left-3 top-3 rounded-xl bg-black/35 px-2.5 py-1.5 text-center text-white ring-1 ring-white/20 backdrop-blur-md">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-amber-300">
             {date.toLocaleString('en-US', { month: 'short' })}
           </p>
-          <p className="text-2xl font-extrabold leading-none text-slate-900">{date.getDate()}</p>
+          <p className="font-display text-xl font-bold leading-none">{date.getDate()}</p>
         </div>
-        <span className="absolute right-4 top-4 rounded-full bg-black/35 px-3 py-1 text-xs font-semibold capitalize text-white backdrop-blur">
+        <span className="absolute right-3 top-3 rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-semibold capitalize text-white ring-1 ring-white/20 backdrop-blur-md">
           {event.category}
         </span>
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/40 to-transparent p-5 pt-16">
-          <h2 className="font-display line-clamp-3 text-3xl font-bold leading-tight text-white">{event.name}</h2>
+        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent px-4 pb-3 pt-10">
+          <h2 className="font-display line-clamp-2 text-2xl font-bold leading-tight text-white">{event.name}</h2>
         </div>
       </div>
-      <div className="mt-4 flex flex-1 flex-col gap-3">
-        <p className="text-sm font-semibold text-accent">{formatDate(event.starts_at)}</p>
-        <p className="flex items-center gap-2 text-sm text-muted">
-          <Icon name="pin" className="h-4 w-4" />
-          {event.venue}
-        </p>
+
+      <div className="space-y-3 p-4">
+        <div className="space-y-1 text-sm">
+          <p className="flex items-center gap-2 font-semibold text-accent">
+            <Icon name="calendar" className="h-4 w-4" />
+            {formatDate(event.starts_at)}
+          </p>
+          <p className="flex items-center gap-2 text-muted">
+            <Icon name="pin" className="h-4 w-4" />
+            {event.venue}
+          </p>
+        </div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="font-display text-2xl font-bold text-fg">
             {formatPrice(event.price)}
@@ -70,15 +85,36 @@ export default function EventCard({ event, onBook, children }) {
           </div>
         </div>
         {badge && (
-          <span className="w-fit rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-bold text-amber-600 dark:text-amber-300">
+          <span className="inline-block rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-bold text-amber-600 dark:text-amber-300">
             {badge}
           </span>
         )}
-        <form onSubmit={submit} className="mt-auto space-y-2 pt-1">
-          <div className="flex items-end gap-3">
-            <label className="text-sm font-medium text-muted">
+      </div>
+
+      <div className="relative" aria-hidden="true">
+        <span className="absolute -left-3 -top-3 h-6 w-6 rounded-full border border-line bg-bg" />
+        <span className="absolute -right-3 -top-3 h-6 w-6 rounded-full border border-line bg-bg" />
+        <div className="mx-5 border-t-2 border-dashed border-line" />
+      </div>
+
+      <form onSubmit={submit} className="mt-auto space-y-2 p-4">
+        <div className="flex items-end gap-3">
+          <div>
+            <label htmlFor={inputId} className="text-xs font-semibold uppercase tracking-wider text-muted">
               Tickets
+            </label>
+            <div className="mt-1 flex items-center overflow-hidden rounded-xl border border-line bg-surface-2">
+              <button
+                type="button"
+                aria-label="Fewer tickets"
+                onClick={() => step(-1)}
+                disabled={unavailable || count <= 1}
+                className={stepButton}
+              >
+                −
+              </button>
               <input
+                id={inputId}
                 type="number"
                 min="1"
                 max={event.seats_available}
@@ -86,17 +122,27 @@ export default function EventCard({ event, onBook, children }) {
                 disabled={unavailable}
                 value={tickets}
                 onChange={(changed) => setTickets(changed.target.value)}
-                className={`${inputClass} w-24`}
+                className="h-10 w-12 bg-transparent text-center text-sm font-bold text-fg outline-none [appearance:textfield] disabled:opacity-50 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               />
-            </label>
-            <button disabled={unavailable} className={`flex-1 py-2.5 ${primaryButton}`}>
-              {label}
-            </button>
+              <button
+                type="button"
+                aria-label="More tickets"
+                onClick={() => step(1)}
+                disabled={unavailable || count >= event.seats_available}
+                className={stepButton}
+              >
+                +
+              </button>
+            </div>
           </div>
-          {total && !unavailable && <p className="text-xs text-muted">Total {total}</p>}
-        </form>
-        {children}
-      </div>
+          <button disabled={unavailable} className={`h-11 flex-1 ${primaryButton}`}>
+            {label}
+          </button>
+        </div>
+        {total && !unavailable && <p className="text-xs font-medium text-muted">Total {total}</p>}
+      </form>
+
+      {children && <div className="px-4 pb-4">{children}</div>}
     </article>
   )
 }
