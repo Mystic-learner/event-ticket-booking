@@ -68,13 +68,7 @@ export default function SearchForm({ facets = NO_FACETS, onChange }) {
             className="w-full bg-transparent py-2 text-sm text-fg outline-none placeholder:text-muted"
           />
         </div>
-        <Select aria-label="Sort by" value={sort} onChange={(changed) => setSort(changed.target.value)}>
-          {SORTS.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </Select>
+        <Select aria-label="Sort by" wrapperClassName="w-48" options={SORTS} value={sort} onChange={setSort} />
         <button
           type="button"
           aria-expanded={open}
@@ -128,14 +122,13 @@ export default function SearchForm({ facets = NO_FACETS, onChange }) {
               <label htmlFor={field('venue')} className={labelClass}>
                 Venue
               </label>
-              <Select id={field('venue')} wrapperClassName="mt-1" value={filters.venue} onChange={set('venue')}>
-                <option value="">All venues</option>
-                {facets.venues.map((venue) => (
-                  <option key={venue} value={venue}>
-                    {venue}
-                  </option>
-                ))}
-              </Select>
+              <Select
+                id={field('venue')}
+                wrapperClassName="mt-1"
+                options={[{ value: '', label: 'All venues' }, ...facets.venues.map((venue) => ({ value: venue, label: venue }))]}
+                value={filters.venue}
+                onChange={(venue) => setFilters((current) => ({ ...current, venue }))}
+              />
             </div>
             <div>
               <label htmlFor={field('from')} className={labelClass}>
