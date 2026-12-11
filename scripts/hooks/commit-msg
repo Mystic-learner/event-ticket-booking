@@ -1,0 +1,5 @@
+#!/bin/sh
+if ! grep -q '^Co-authored-by: ' "$1"; then
+  echo "warning: commit message has no Co-authored-by trailer" >&2
+fi
+exit 0
