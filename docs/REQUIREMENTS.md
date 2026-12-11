@@ -31,7 +31,7 @@ Source of truth: the Incubyte "TDD Kata: Event Ticket Booking System" brief. Upd
 | PUT /api/events/:id (admin) updates details, never seats | done | backend/tests/integration/test_events_update_api.py::test_admin_updates_the_details_of_an_event |
 | Unknown event answers 404 EVENT_NOT_FOUND | done | backend/tests/integration/test_events_update_api.py::test_update_of_an_unknown_event_answers_404 |
 | DELETE /api/events/:id (admin) | done | backend/tests/integration/test_events_delete_api.py::test_admin_deletes_an_event |
-| DELETE refused with 409 when the event has bookings | todo (3) | |
+| DELETE refused with 409 when the event has bookings | done | backend/tests/integration/test_events_delete_booked_api.py::test_an_event_with_bookings_cannot_be_deleted |
 | GET /api/events/search by name, venue, category, date range, price range (upcoming only, signed-in users) | done | backend/tests/integration/test_events_search_api.py::test_search_filters_upcoming_events_over_http |
 | Search rejects malformed or contradictory parameters (422) | done | backend/tests/integration/test_events_search_validation_api.py::test_search_rejects_invalid_parameters |
 | Search treats LIKE wildcards literally | done | backend/tests/integration/test_event_search_repository.py::test_percent_and_underscore_in_a_search_term_are_matched_literally |
@@ -45,9 +45,9 @@ Source of truth: the Incubyte "TDD Kata: Event Ticket Booking System" brief. Upd
 | Tickets must be a whole number >= 1 and <= seats available; seats unchanged on failure | done | backend/tests/integration/test_booking_api.py::test_booking_rejects_invalid_ticket_counts_and_keeps_the_seats |
 | Past events cannot be booked | done | backend/tests/integration/test_booking_service.py::test_booking_a_started_event_is_refused |
 | Booking record: user, event, tickets, total price at booking time, booked at, status | done | backend/tests/integration/test_booking_service.py::test_booking_takes_seats_and_records_the_price_at_booking_time |
-| Concurrent bookings cannot oversell | todo (3) | |
-| POST /api/bookings/:id/cancel: owner only, before the event starts, seats returned, no double cancel | todo (4) | |
-| GET /api/bookings/me | todo (4) | |
+| Concurrent bookings cannot oversell | done | backend/tests/integration/test_booking_concurrency.py::test_concurrent_bookings_never_oversell |
+| POST /api/bookings/:id/cancel: owner only, before the event starts, seats returned, no double cancel | done | backend/tests/integration/test_booking_cancel_rules.py::test_only_the_owner_can_cancel |
+| GET /api/bookings/me | done | backend/tests/integration/test_my_bookings_api.py::test_my_bookings_show_the_event_and_whether_they_can_be_cancelled |
 | **Frontend (React, Tailwind, HTML5, CSS3)** | | |
 | Register and login forms | todo (5) | |
 | Dashboard of upcoming events, search and filter | todo (5) | |

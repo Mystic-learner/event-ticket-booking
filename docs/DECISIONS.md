@@ -55,3 +55,7 @@ One line each: decision - why - trade-off.
 - D-051 A successful booking answers 201 with the booking - a new record is created - none.
 - D-052 A booking request is checked in this order: valid ticket count (422), event exists (404), not started (409), enough seats (409) - each failure gets one clear code - none.
 - D-053 Booking totals are Numeric(16,2) - the largest price times the largest ticket count does not fit a smaller column - none.
+- D-054 The PostgreSQL concurrency test runs only when POSTGRES_TEST_URL names a database ending in _test - it wipes that database - it is skipped otherwise.
+- D-055 Cancellation closes at the event start time - same boundary as booking - none.
+- D-056 My bookings include event name, venue, start time and can_cancel - the page needs them without extra requests - a slightly larger response.
+- D-057 Known limitation: if a booking is made in the same instant an admin deletes the event, PostgreSQL refuses the delete and the admin gets a 500 - no data is lost - not yet translated to a 409.
