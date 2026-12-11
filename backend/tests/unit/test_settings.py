@@ -1,4 +1,5 @@
 import pytest
+from pydantic import ValidationError
 
 from app.core.settings import DEFAULT_JWT_SECRET, Settings
 
@@ -43,3 +44,14 @@ def test_environment_variables_override_defaults_and_split_origins(
     assert settings.database_url == "sqlite:///custom.db"
     assert settings.access_token_expire_minutes == 15
     assert settings.cors_origins == ["https://a.test", "https://b.test"]
+
+
+def test_production_refuses_to_start_with_the_default_jwt_secret():
+    with pytest.raises(ValidationError, match="JWT_SECRET"):
+        load_settings(env="production")
+
+
+def test_production_accepts_a_custom_jwt_secret():
+    settings = load_settings(env="production", jwt_secret="x" * 48)
+
+    assert settings.env == "production"
