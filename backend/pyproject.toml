@@ -2,6 +2,10 @@
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-ra --strict-markers"
+filterwarnings = [
+    'ignore:Using httpx with starlette.testclient is deprecated',
+    'ignore:Dialect sqlite.*support Decimal:sqlalchemy.exc.SAWarning',
+]
 markers = ["concurrency: race-condition tests that need PostgreSQL"]
 
 [tool.ruff]
