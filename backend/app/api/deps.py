@@ -6,6 +6,7 @@ from typing import Annotated
 from fastapi import Depends, Request
 from sqlalchemy.orm import Session
 
+from app.core.tokens import TokenService
 from app.repositories.user_repository import UserRepository
 from app.services.auth_service import AuthService
 
@@ -25,3 +26,11 @@ def get_auth_service(request: Request, session: SessionDep) -> AuthService:
 
 
 AuthServiceDep = Annotated[AuthService, Depends(get_auth_service)]
+
+
+def get_token_service(request: Request) -> TokenService:
+    """Return the application's token service."""
+    return request.app.state.token_service
+
+
+TokenServiceDep = Annotated[TokenService, Depends(get_token_service)]

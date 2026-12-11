@@ -4,9 +4,9 @@ from http import HTTPStatus
 
 from fastapi import APIRouter
 
-from app.api.deps import AuthServiceDep, SessionDep
+from app.api.deps import AuthServiceDep, SessionDep, TokenServiceDep
 from app.models.user import User
-from app.schemas.auth import RegisterRequest, UserResponse
+from app.schemas.auth import BEARER, LoginRequest, RegisterRequest, TokenResponse, UserResponse
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
@@ -17,3 +17,14 @@ def register(payload: RegisterRequest, service: AuthServiceDep, session: Session
     user = service.register(payload.name, payload.email, payload.password)
     session.commit()
     return user
+
+
+@router.post("/login", response_model=TokenResponse)
+def login(payload: LoginRequest, service: AuthServiceDep, tokens: TokenServiceDep) -> TokenResponse:
+    """Exchange credentials for an access token."""
+    user = service.authenticate(payload.email, payload.password)
+    return TokenResponse(
+        access_token=tokens.issue(user.id),
+        token_type=BEARER,
+        user=UserResponse.model_validate(user),
+    )

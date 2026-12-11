@@ -8,6 +8,7 @@ from app.models.user import NAME_MAX_LENGTH
 
 PASSWORD_MIN_LENGTH = 8
 PASSWORD_MAX_LENGTH = 128
+BEARER = "bearer"
 
 TrimmedName = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=NAME_MAX_LENGTH)
@@ -24,6 +25,13 @@ class RegisterRequest(BaseModel):
     password: str = Field(min_length=PASSWORD_MIN_LENGTH, max_length=PASSWORD_MAX_LENGTH)
 
 
+class LoginRequest(BaseModel):
+    """Credentials submitted to obtain an access token."""
+
+    email: str
+    password: str
+
+
 class UserResponse(BaseModel):
     """Public view of a user account."""
 
@@ -33,3 +41,11 @@ class UserResponse(BaseModel):
     name: str
     email: str
     role: str
+
+
+class TokenResponse(BaseModel):
+    """Access token together with the account it belongs to."""
+
+    access_token: str
+    token_type: str
+    user: UserResponse
