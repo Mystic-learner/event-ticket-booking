@@ -37,4 +37,8 @@ class BookingService:
 
     def cancel(self, user_id: int, booking_id: int) -> Booking:
         """Cancel a booking and give its seats back."""
-        raise NotImplementedError
+        booking = self._bookings.get_by_id(booking_id)
+        event = self._events.get_by_id(booking.event_id)
+        self._bookings.mark_cancelled(booking)
+        self._events.release_seats(event, booking.tickets)
+        return booking
