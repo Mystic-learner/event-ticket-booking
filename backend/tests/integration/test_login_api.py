@@ -1,10 +1,11 @@
 from datetime import timedelta
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.core.settings import Settings
 from app.core.tokens import TokenService
-from tests.support.api import login, register
+from tests.support.api import PASSWORD, login, register
 from tests.support.clock import FixedClock
 
 
@@ -33,3 +34,20 @@ def test_wrong_password_and_unknown_email_get_the_same_401_response(client: Test
     assert wrong_password.status_code == unknown_email.status_code == 401
     assert wrong_password.json() == unknown_email.json()
     assert wrong_password.json()["error"]["code"] == "INVALID_CREDENTIALS"
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"email": "asha@example.com", "password": ""},
+        {"email": "asha@example.com", "password": "a" * 129},
+        {"email": "", "password": PASSWORD},
+        {"email": "asha@example.com"},
+        {"password": PASSWORD},
+    ],
+)
+def test_login_rejects_incomplete_or_oversized_payloads(client: TestClient, payload: dict):
+    response = client.post("/api/auth/login", json=payload)
+
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "VALIDATION_ERROR"
