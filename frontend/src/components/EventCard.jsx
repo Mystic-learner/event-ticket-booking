@@ -40,16 +40,16 @@ export default function EventCard({ event, onBook, children }) {
         className={`relative aspect-[16/10] overflow-hidden bg-linear-to-br ${theme.banner} ${unavailable ? 'opacity-70 grayscale' : ''}`}
       >
         <div
-          className="absolute h-40 w-40 rounded-full bg-white/45 dark:bg-white/10"
+          className="absolute h-40 w-40 rounded-full bg-white/20 dark:bg-white/10"
           style={{ left: `${seed % 55}%`, top: `${-30 + (seed % 25)}%` }}
         />
         <div
-          className="absolute h-28 w-28 rounded-full bg-[#172a54]/5 dark:bg-black/25"
+          className="absolute h-28 w-28 rounded-full bg-[#172a54]/10 dark:bg-black/25"
           style={{ right: `${(seed * 3) % 45}%`, bottom: `${-10 + (seed % 20)}%` }}
         />
         <Icon
           name={iconFor(event.category)}
-          className="absolute -right-3 top-3 h-32 w-32 text-[#172a54]/15 transition duration-300 group-hover:rotate-6 group-hover:scale-110 dark:text-white/20"
+          className="absolute -right-3 top-3 h-32 w-32 text-[#172a54]/20 transition duration-300 group-hover:rotate-6 group-hover:scale-110 dark:text-white/20"
         />
         <div className={`absolute left-3 top-3 rounded-xl px-2.5 py-1.5 text-center ${glass}`}>
           <p className="text-[10px] font-bold uppercase tracking-widest text-accent">
@@ -67,7 +67,7 @@ export default function EventCard({ event, onBook, children }) {
             </span>
           )}
         </div>
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-white/40 to-transparent px-4 pb-3 pt-12 dark:from-black/80 dark:via-black/30">
+        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-transparent px-4 pb-3 pt-12 dark:from-black/80 dark:via-black/30">
           <h2 className="font-display line-clamp-2 text-2xl font-bold leading-tight text-[#172a54] dark:text-white dark:drop-shadow-md">
             {event.name}
           </h2>
