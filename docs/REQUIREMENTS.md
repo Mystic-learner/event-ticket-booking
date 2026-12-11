@@ -16,7 +16,7 @@ Source of truth: the Incubyte "TDD Kata: Event Ticket Booking System" brief. Upd
 | Expired and forged tokens rejected | done | backend/tests/unit/test_token_expiry.py::test_token_is_rejected_once_its_lifetime_has_passed |
 | Protected routes answer 401 without a valid token | done | backend/tests/integration/test_me_api.py::test_me_requires_a_token |
 | Admin-only routes answer 403 for regular users | done | backend/tests/integration/test_admin_guard.py::test_regular_user_is_forbidden_from_an_admin_only_route |
-| Admin accounts can be created (brief silent on how) | todo (2A) | |
+| Admin accounts can be created (brief silent on how) | done | backend/tests/integration/test_create_admin_cli.py::test_cli_creates_an_admin_who_can_log_in |
 | **Platform** | | |
 | Real database, not in-memory (PostgreSQL via compose, Alembic) | done | backend/tests/integration/test_migrations.py::test_upgrade_head_creates_every_table_and_column_the_models_declare |
 | Uniform error body | done | backend/tests/integration/test_error_format.py::test_domain_error_is_rendered_with_the_uniform_error_body |
