@@ -1,0 +1,20 @@
+"""Persistence of bookings."""
+
+from sqlalchemy.orm import Session
+
+from app.models.booking import Booking
+
+
+class BookingRepository:
+    """Database access for bookings and nothing else."""
+
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def add(self, booking: Booking) -> Booking:
+        """Persist a new booking and return it with its generated id."""
+        raise NotImplementedError
+
+    def get_by_id(self, booking_id: int) -> Booking | None:
+        """Find a booking by primary key."""
+        raise NotImplementedError
