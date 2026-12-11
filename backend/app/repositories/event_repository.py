@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import DuplicateEventCodeError
 from app.models.event import Event
-from app.repositories.event_filter import EventFilter
+from app.repositories.event_filter import EventFilter, apply_filters
 
 
 class EventRepository:
@@ -55,4 +55,6 @@ class EventRepository:
 
     def search(self, now: datetime, filters: EventFilter) -> list[Event]:
         """Return upcoming events matching every supplied filter, soonest first."""
-        raise NotImplementedError
+        statement = select(Event).where(Event.starts_at > now)
+        statement = apply_filters(statement, filters)
+        return list(self._session.scalars(statement.order_by(Event.starts_at, Event.id)))

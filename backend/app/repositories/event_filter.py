@@ -4,7 +4,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import Select
+from sqlalchemy import Select, func
+from sqlalchemy.sql.elements import ColumnElement
 
 from app.models.event import Event
 
@@ -22,6 +23,15 @@ class EventFilter:
     max_price: Decimal | None = None
 
 
+def _contains(column: ColumnElement[str], text: str) -> ColumnElement[bool]:
+    """Case-insensitive substring match."""
+    return func.lower(column).like(f"%{text.lower()}%")
+
+
 def apply_filters(statement: Select[tuple[Event]], filters: EventFilter) -> Select[tuple[Event]]:
     """Narrow an event query with the supplied criteria."""
+    if filters.name is not None:
+        statement = statement.where(_contains(Event.name, filters.name))
+    if filters.venue is not None:
+        statement = statement.where(_contains(Event.venue, filters.venue))
     return statement
