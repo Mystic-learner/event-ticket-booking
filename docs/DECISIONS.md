@@ -59,3 +59,4 @@ One line each: decision - why - trade-off.
 - D-055 Cancellation closes at the event start time - same boundary as booking - none.
 - D-056 My bookings include event name, venue, start time and can_cancel - the page needs them without extra requests - a slightly larger response.
 - D-057 Known limitation: if a booking is made in the same instant an admin deletes the event, PostgreSQL refuses the delete and the admin gets a 500 - no data is lost - not yet translated to a 409.
+
