@@ -1,40 +1,64 @@
-const THEMES = [
-  { banner: 'from-[#cdbdf3] to-[#a98ee6] dark:from-[#5b2a5e] dark:to-[#2e1430]' },
-  { banner: 'from-[#f6c3d0] to-[#e991a9] dark:from-[#6d1a2c] dark:to-[#360b15]' },
-  { banner: 'from-[#fae3a0] to-[#f2c94c] dark:from-[#5a3a24] dark:to-[#2b1a0f]' },
-  { banner: 'from-[#c4e6cf] to-[#8cc7a2] dark:from-[#1f5a40] dark:to-[#0e2d20]' },
-  { banner: 'from-[#fbd0b2] to-[#f3a271] dark:from-[#1f3a6b] dark:to-[#0c1a36]' },
-  { banner: 'from-[#fae3a0] to-[#f2c94c] dark:from-[#3a3d44] dark:to-[#1c1d21]' },
-]
-
-const KNOWN_THEME = {
-  concert: 0, music: 0, festival: 0,
-  theatre: 1, theater: 1, comedy: 1,
-  sports: 3, sport: 3,
-  conference: 4, workshop: 4, talk: 4,
+const POSTERS = {
+  concert: {
+    pattern: 'waves',
+    gradients: [
+      'from-amber-500 via-orange-600 to-rose-700',
+      'from-fuchsia-600 via-purple-700 to-indigo-900',
+      'from-orange-500 via-red-600 to-purple-900',
+    ],
+  },
+  theatre: {
+    pattern: 'curtain',
+    gradients: [
+      'from-rose-600 via-red-700 to-stone-900',
+      'from-red-700 via-rose-800 to-purple-950',
+      'from-pink-600 via-rose-700 to-stone-900',
+    ],
+  },
+  conference: {
+    pattern: 'grid',
+    gradients: [
+      'from-sky-600 via-blue-700 to-indigo-900',
+      'from-cyan-600 via-teal-700 to-slate-900',
+      'from-indigo-600 via-blue-800 to-slate-900',
+    ],
+  },
+  sports: {
+    pattern: 'stripes',
+    gradients: [
+      'from-emerald-500 via-teal-600 to-cyan-900',
+      'from-lime-600 via-green-700 to-emerald-900',
+      'from-teal-500 via-emerald-700 to-slate-900',
+    ],
+  },
 }
 
-const KNOWN_ICON = {
-  concert: 'music', music: 'music', festival: 'music',
-  theatre: 'star', theater: 'star', comedy: 'star',
-  conference: 'mic', workshop: 'mic', talk: 'mic',
+const OTHER = {
+  pattern: 'confetti',
+  gradients: [
+    'from-amber-400 via-orange-500 to-red-700',
+    'from-violet-500 via-purple-600 to-fuchsia-800',
+    'from-yellow-500 via-amber-600 to-orange-800',
+  ],
 }
+
+const ALIASES = {
+  music: 'concert', festival: 'concert', gig: 'concert',
+  theater: 'theatre', comedy: 'theatre', play: 'theatre',
+  workshop: 'conference', talk: 'conference', meetup: 'conference',
+  sport: 'sports', match: 'sports',
+}
+
+const ICONS = { concert: 'music', theatre: 'star', conference: 'mic' }
 
 function normalise(category) {
   return String(category ?? '').trim().toLowerCase()
 }
 
-export function themeFor(category) {
+function categoryKey(category) {
   const key = normalise(category)
-  if (Object.hasOwn(KNOWN_THEME, key)) return THEMES[KNOWN_THEME[key]]
-  let sum = 0
-  for (const character of key) sum += character.charCodeAt(0)
-  return THEMES[sum % THEMES.length]
-}
-
-export function iconFor(category) {
-  const key = normalise(category)
-  return Object.hasOwn(KNOWN_ICON, key) ? KNOWN_ICON[key] : 'ticket'
+  const name = Object.hasOwn(ALIASES, key) ? ALIASES[key] : key
+  return Object.hasOwn(POSTERS, name) ? name : null
 }
 
 export function seedFor(text) {
@@ -42,3 +66,17 @@ export function seedFor(text) {
   for (const character of String(text ?? '')) hash = (hash * 31 + character.charCodeAt(0)) % 100
   return hash
 }
+
+export function posterFor(category, name) {
+  const key = categoryKey(category)
+  const look = key ? POSTERS[key] : OTHER
+  const seed = seedFor(name)
+  return { pattern: look.pattern, gradient: look.gradients[seed % look.gradients.length], seed }
+}
+
+export function iconFor(category) {
+  const key = categoryKey(category)
+  return key && Object.hasOwn(ICONS, key) ? ICONS[key] : 'ticket'
+}
+
+export const themeFor = (category) => ({ banner: posterFor(category, '').gradient })
