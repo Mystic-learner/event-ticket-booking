@@ -38,3 +38,28 @@ test('books the number of tickets chosen with the stepper', () => {
 
   expect(onBook).toHaveBeenCalledWith(EVENT, 2)
 })
+
+test('caps a booking at ten tickets even when more seats are left', () => {
+  render(<EventCard event={{ ...EVENT, seats_available: 50 }} onBook={() => {}} />)
+  const more = screen.getByRole('button', { name: 'More tickets' })
+
+  for (let i = 0; i < 12; i += 1) fireEvent.click(more)
+
+  expect(screen.getByLabelText('Tickets')).toHaveValue(10)
+  expect(more).toBeDisabled()
+  expect(screen.getByText('Max 10 per booking')).toBeInTheDocument()
+})
+
+test('warns when only a few seats are left', () => {
+  render(<EventCard event={{ ...EVENT, seats_available: 5 }} onBook={() => {}} />)
+
+  expect(screen.getByText('Only 5 left')).toBeInTheDocument()
+})
+
+test('shows how soon the event starts, with the full date on hover', () => {
+  const soon = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString()
+  render(<EventCard event={{ ...EVENT, starts_at: soon }} onBook={() => {}} />)
+
+  const label = screen.getByText('In 14 days')
+  expect(label.closest('time')).toHaveAttribute('title', expect.stringContaining(String(new Date(soon).getFullYear())))
+})
