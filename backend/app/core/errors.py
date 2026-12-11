@@ -21,3 +21,11 @@ class UnauthenticatedError(AppError):
     code = "UNAUTHENTICATED"
     status_code = HTTPStatus.UNAUTHORIZED
     default_message = "Authentication required"
+
+
+class DuplicateEmailError(AppError):
+    """An account with this email address already exists."""
+
+    code = "DUPLICATE_EMAIL"
+    status_code = HTTPStatus.CONFLICT
+    default_message = "An account with this email already exists"
