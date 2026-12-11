@@ -109,6 +109,6 @@ class EventService:
 
     def add_seats(self, event_id: int, seats: int) -> Event:
         """Add seats to an event and return it with the new seat count."""
-        event = self._events.get_by_id(event_id)
+        event = self._get(event_id)
         self._events.add_seats(event, seats)
         return event
