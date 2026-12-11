@@ -7,6 +7,7 @@ from decimal import Decimal
 from app.core.clock import Clock
 from app.core.errors import EventNotFoundError
 from app.models.event import Event
+from app.repositories.event_filter import EventFilter
 from app.repositories.event_repository import EventRepository
 
 
@@ -66,3 +67,7 @@ class EventService:
     def delete(self, event_id: int) -> None:
         """Delete an event."""
         self._events.delete(self._get(event_id))
+
+    def search(self, filters: EventFilter) -> list[Event]:
+        """Return upcoming events matching the filters, soonest first."""
+        raise NotImplementedError
