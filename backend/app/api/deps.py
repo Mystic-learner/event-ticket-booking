@@ -47,7 +47,10 @@ def get_current_user(credentials: BearerDep, tokens: TokenServiceDep, session: S
     if credentials is None:
         raise UnauthenticatedError()
     claims = tokens.decode(credentials.credentials)
-    return UserRepository(session).get_by_id(claims.user_id)
+    user = UserRepository(session).get_by_id(claims.user_id)
+    if user is None:
+        raise UnauthenticatedError()
+    return user
 
 
 CurrentUserDep = Annotated[User, Depends(get_current_user)]
