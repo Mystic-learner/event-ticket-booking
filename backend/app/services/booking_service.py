@@ -3,6 +3,7 @@
 from app.core.clock import Clock
 from app.core.errors import (
     BookingNotFoundError,
+    CancellationClosedError,
     EventAlreadyStartedError,
     EventNotFoundError,
     ForbiddenError,
@@ -49,6 +50,8 @@ class BookingService:
         if booking.user_id != user_id:
             raise ForbiddenError("You can only cancel your own bookings")
         event = self._events.get_by_id(booking.event_id)
+        if event.starts_at <= self._clock.now():
+            raise CancellationClosedError()
         self._bookings.mark_cancelled(booking)
         self._events.release_seats(event, booking.tickets)
         return booking
