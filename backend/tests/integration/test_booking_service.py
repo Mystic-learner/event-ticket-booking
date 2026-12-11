@@ -1,8 +1,10 @@
 from datetime import timedelta
 from decimal import Decimal
 
+import pytest
 from sqlalchemy.orm import Session
 
+from app.core.errors import EventNotFoundError
 from app.models import BookingStatus, Event
 from app.repositories.booking_repository import BookingRepository
 from app.repositories.event_repository import EventRepository
@@ -37,3 +39,10 @@ def test_booking_takes_seats_and_records_the_price_at_booking_time(db_session: S
     assert booking.total_price == Decimal("149.97")
     assert booking.booked_at == DEFAULT_START
     assert booking.status == BookingStatus.CONFIRMED
+
+
+def test_booking_an_unknown_event_is_refused(db_session: Session):
+    user_id = add_user(db_session)
+
+    with pytest.raises(EventNotFoundError):
+        build_service(db_session).book(user_id, 999, 1)
