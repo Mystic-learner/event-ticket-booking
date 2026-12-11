@@ -1,9 +1,9 @@
 const THEMES = [
-  { banner: 'from-orange-400 via-rose-500 to-purple-950' },
-  { banner: 'from-rose-500 via-red-700 to-stone-950' },
-  { banner: 'from-amber-300 via-orange-500 to-red-800' },
-  { banner: 'from-lime-400 via-emerald-600 to-teal-950' },
-  { banner: 'from-cyan-400 via-sky-700 to-slate-950' },
+  { banner: 'from-amber-200 via-orange-300 to-rose-400 dark:from-fuchsia-500 dark:via-violet-700 dark:to-indigo-950' },
+  { banner: 'from-rose-200 via-pink-300 to-red-400 dark:from-rose-500 dark:via-red-800 dark:to-stone-950' },
+  { banner: 'from-yellow-200 via-amber-300 to-orange-400 dark:from-amber-400 dark:via-orange-600 dark:to-red-950' },
+  { banner: 'from-lime-200 via-emerald-300 to-teal-400 dark:from-emerald-400 dark:via-teal-700 dark:to-cyan-950' },
+  { banner: 'from-sky-200 via-cyan-300 to-blue-400 dark:from-cyan-400 dark:via-blue-700 dark:to-indigo-950' },
 ]
 
 const KNOWN_THEME = {
