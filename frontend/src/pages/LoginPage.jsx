@@ -1,4 +1,4 @@
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../auth'
 import AuthForm from '../components/AuthForm'
 
@@ -17,6 +17,10 @@ export default function LoginPage() {
       fields={FIELDS}
       submitLabel="Log in"
       onSubmit={({ email, password }) => login(email, password)}
-    />
+    >
+      <Link to="/register" className="block text-sm text-indigo-700">
+        Create an account
+      </Link>
+    </AuthForm>
   )
 }
