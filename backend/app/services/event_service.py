@@ -65,4 +65,4 @@ class EventService:
 
     def delete(self, event_id: int) -> None:
         """Delete an event."""
-        self._events.delete(self._events.get_by_id(event_id))
+        self._events.delete(self._get(event_id))
