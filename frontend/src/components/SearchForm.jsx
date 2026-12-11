@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { EMPTY_FILTERS, SORTS, activeFilters, buildQuery, validateFilters } from '../filters'
 import { inputClass, labelClass, secondaryButton } from '../ui'
 import { useDebounced } from '../useDebounced'
+import Select from './Select'
 
 const DEBOUNCE_MS = 300
 const NO_FACETS = { venues: [], categories: [] }
@@ -67,18 +68,13 @@ export default function SearchForm({ facets = NO_FACETS, onChange }) {
             className="w-full bg-transparent py-2 text-sm text-fg outline-none placeholder:text-muted"
           />
         </div>
-        <select
-          aria-label="Sort by"
-          value={sort}
-          onChange={(changed) => setSort(changed.target.value)}
-          className="rounded-control border border-line bg-surface-2 px-3 py-2 text-sm font-medium text-fg focus:outline-none focus:ring-2 focus:ring-accent/40"
-        >
+        <Select aria-label="Sort by" value={sort} onChange={(changed) => setSort(changed.target.value)}>
           {SORTS.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
             </option>
           ))}
-        </select>
+        </Select>
         <button
           type="button"
           aria-expanded={open}
@@ -132,14 +128,14 @@ export default function SearchForm({ facets = NO_FACETS, onChange }) {
               <label htmlFor={field('venue')} className={labelClass}>
                 Venue
               </label>
-              <select id={field('venue')} value={filters.venue} onChange={set('venue')} className={inputClass}>
+              <Select id={field('venue')} wrapperClassName="mt-1" value={filters.venue} onChange={set('venue')}>
                 <option value="">All venues</option>
                 {facets.venues.map((venue) => (
                   <option key={venue} value={venue}>
                     {venue}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
             <div>
               <label htmlFor={field('from')} className={labelClass}>
