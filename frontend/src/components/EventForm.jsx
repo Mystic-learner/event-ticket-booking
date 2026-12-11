@@ -38,8 +38,8 @@ export default function EventForm({ event, onSave, onClose }) {
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:grid-cols-2">
-      <h2 className="text-lg font-bold sm:col-span-2">{event ? 'Edit event' : 'New event'}</h2>
+    <form onSubmit={submit} className="grid gap-4 rounded-3xl border border-line bg-surface p-6 shadow-sm sm:grid-cols-2">
+      <h2 className="font-display text-xl font-bold text-fg sm:col-span-2">{event ? 'Edit event' : 'New event'}</h2>
       {fields.map(([name, label, type]) => (
         <label key={name} className={labelClass}>
           {label}

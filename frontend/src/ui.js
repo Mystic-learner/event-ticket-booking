@@ -1,13 +1,13 @@
-export const labelClass = 'block text-sm font-medium text-slate-700'
+export const labelClass = 'block text-sm font-medium text-muted'
 
 export const inputClass =
-  'mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 disabled:bg-slate-100 disabled:text-slate-400'
+  'mt-1 block w-full rounded-xl border border-line bg-surface-2 px-3 py-2.5 text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:opacity-50'
 
 export const primaryButton =
-  'rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500'
+  'rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-accent-fg transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-40'
 
 export const secondaryButton =
-  'rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-200'
+  'rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-fg transition hover:bg-surface-2 focus:outline-none focus:ring-2 focus:ring-accent/30'
 
 export const dangerButton =
-  'rounded-lg border border-red-300 bg-white px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200'
+  'rounded-xl border border-red-500/40 px-3 py-1.5 text-sm font-semibold text-red-500 transition hover:bg-red-500/10 focus:outline-none focus:ring-2 focus:ring-red-500/30'

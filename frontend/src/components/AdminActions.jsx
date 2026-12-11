@@ -10,10 +10,10 @@ export default function AdminActions({ onEdit, onDelete, onAddSeats }) {
   }
 
   return (
-    <div className="space-y-3 border-t border-slate-200 pt-4">
-      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Admin</p>
+    <div className="space-y-3 border-t border-line pt-4">
+      <p className="text-xs font-bold uppercase tracking-wider text-muted">Admin</p>
       <form onSubmit={submit} className="flex items-end gap-2">
-        <label className="text-sm font-medium text-slate-700">
+        <label className="text-sm font-medium text-muted">
           Seats to add
           <input
             type="number"
