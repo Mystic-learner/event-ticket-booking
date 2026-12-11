@@ -4,7 +4,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints
 
-from app.models.user import NAME_MAX_LENGTH
+from app.models.user import EMAIL_MAX_LENGTH, NAME_MAX_LENGTH
 
 PASSWORD_MIN_LENGTH = 8
 PASSWORD_MAX_LENGTH = 128
@@ -28,8 +28,8 @@ class RegisterRequest(BaseModel):
 class LoginRequest(BaseModel):
     """Credentials submitted to obtain an access token."""
 
-    email: str
-    password: str
+    email: str = Field(min_length=1, max_length=EMAIL_MAX_LENGTH)
+    password: str = Field(min_length=1, max_length=PASSWORD_MAX_LENGTH)
 
 
 class UserResponse(BaseModel):
