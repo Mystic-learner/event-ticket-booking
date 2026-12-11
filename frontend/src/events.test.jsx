@@ -87,7 +87,8 @@ test('sorts the events by price', async () => {
   const titles = () => screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)
 
   expect(titles()).toEqual(['Rock Night', 'Dev Conference'])
-  await user.selectOptions(screen.getByLabelText('Sort by'), 'price-desc')
+  await user.click(screen.getByRole('combobox', { name: 'Sort by' }))
+  await user.click(screen.getByRole('option', { name: 'Price (high to low)' }))
 
   expect(titles()).toEqual(['Dev Conference', 'Rock Night'])
 })
