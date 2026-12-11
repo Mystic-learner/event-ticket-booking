@@ -53,3 +53,11 @@ class DuplicateEventCodeError(AppError):
     code = "DUPLICATE_EVENT_CODE"
     status_code = HTTPStatus.CONFLICT
     default_message = "An event with this code already exists"
+
+
+class EventNotFoundError(AppError):
+    """No event exists with the requested id."""
+
+    code = "EVENT_NOT_FOUND"
+    status_code = HTTPStatus.NOT_FOUND
+    default_message = "Event not found"

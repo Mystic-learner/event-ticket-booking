@@ -5,6 +5,7 @@ from datetime import datetime
 from decimal import Decimal
 
 from app.core.clock import Clock
+from app.core.errors import EventNotFoundError
 from app.models.event import Event
 from app.repositories.event_repository import EventRepository
 
@@ -50,7 +51,14 @@ class EventService:
 
     def update(self, event_id: int, details: EventDetails) -> Event:
         """Replace the details of an event; the seat count is never touched here."""
-        event = self._events.get_by_id(event_id)
+        event = self._get(event_id)
         for field, value in _normalise(details).items():
             setattr(event, field, value)
         return self._events.save(event)
+
+    def _get(self, event_id: int) -> Event:
+        """Return the event or raise EventNotFoundError."""
+        event = self._events.get_by_id(event_id)
+        if event is None:
+            raise EventNotFoundError()
+        return event
