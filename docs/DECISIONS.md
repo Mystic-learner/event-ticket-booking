@@ -60,3 +60,27 @@ One line each: decision - why - trade-off.
 - D-056 My bookings include event name, venue, start time and can_cancel - the page needs them without extra requests - a slightly larger response.
 - D-057 Known limitation: if a booking is made in the same instant an admin deletes the event, PostgreSQL refuses the delete and the admin gets a 500 - no data is lost - not yet translated to a 409.
 
+## D-058: No image_url field on events
+
+Cards render image_url when the API sends one and otherwise show a generated pattern poster per category. Adding the field needs a migration, API and admin form changes late in a one-day task, for little visible gain.
+
+## D-059: No event detail page
+
+Events have no description, lineup or refund policy in the data model. A detail page would need invented data and a schema the brief does not ask for.
+
+## D-060: No server-side pagination
+
+The list is small and already filtered and sorted by the API. Pagination is deferred until the data size justifies the added complexity.
+
+## D-061: Seat levels use fixed thresholds
+
+The API returns seats left but not total capacity, so a percentage rule is not possible. Selling fast and red are 10 seats or fewer, amber is 25 or fewer.
+
+## D-062: Double bookings are blocked in the client only
+
+The confirm button is disabled while the request runs. Server-side idempotency keys would need a schema change and are deferred. Overselling itself is impossible because seats are reserved with one conditional UPDATE.
+
+## D-063: The 10-ticket cap is enforced in the UI only
+
+The API accepts up to MAX_SEATS per booking. Open: enforce a limit server-side only if the brief states one.
+
