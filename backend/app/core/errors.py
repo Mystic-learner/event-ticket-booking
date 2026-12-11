@@ -93,3 +93,11 @@ class NotEnoughSeatsError(AppError):
     code = "NOT_ENOUGH_SEATS"
     status_code = HTTPStatus.CONFLICT
     default_message = "Not enough seats are available"
+
+
+class EventHasBookingsError(AppError):
+    """The event has bookings, so it cannot be deleted."""
+
+    code = "EVENT_HAS_BOOKINGS"
+    status_code = HTTPStatus.CONFLICT
+    default_message = "This event has bookings and cannot be deleted"
