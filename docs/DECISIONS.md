@@ -31,3 +31,11 @@ One line each: decision - why - trade-off.
 - D-027 The admin guard is tested through a test-only route mounted in the fixture - no admin endpoint exists yet - the first real admin route in Phase 2 should reuse AdminDep and get its own test.
 - D-028 CORS uses an explicit origin list from settings, no wildcard, credentials off - the API uses Bearer tokens, so cookies are not involved - every deployed frontend origin must be listed in CORS_ORIGINS.
 - D-029 The create_admin CLI moves to the start of Phase 2 - admins are first needed there - until then the only way to create one is a direct database update.
+- D-030 Every /api/events and /api/bookings route requires a valid token, including GET - the brief labels both groups Protected - anonymous visitors see only the login and register pages.
+- D-031 Event codes are trimmed, stored uppercase and unique - "ab1" and "AB1" are the same code - clients always see the uppercase form.
+- D-032 Seats change only through booking, cancellation and add-seats; PUT cannot set them - one place owns the invariant - an admin cannot directly correct a miscount. Booking uses one conditional UPDATE so concurrent requests cannot oversell.
+- D-033 Malformed counts answer 422; state conflicts (not enough seats, event started, duplicate code, already cancelled, cancellation closed, delete blocked) answer 409; cancelling another user's booking answers 403 - clients can tell bad input from a conflicting state.
+- D-034 Deleting an event that has bookings is refused with 409 - deleting would erase customers' booking history - an admin cannot remove such an event.
+- D-035 Prices are Numeric(10,2) in the database and JSON numbers in responses; each booking stores the unit price and total at booking time - later price edits never change old bookings.
+- D-036 Search covers upcoming events only, like the list - one consistent definition of an event that can be acted on - past events are not discoverable.
+- D-037 Admin accounts are created by a command line tool (python -m app.cli.create_admin) - the brief requires admin-only routes but names no way to create admins, and registration must not grant privileges - needs shell access to the server.
