@@ -7,6 +7,7 @@ from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
+from app.core.errors import UnauthenticatedError
 from app.core.tokens import TokenService
 from app.models.user import User
 from app.repositories.user_repository import UserRepository
@@ -43,6 +44,8 @@ BearerDep = Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme
 
 def get_current_user(credentials: BearerDep, tokens: TokenServiceDep, session: SessionDep) -> User:
     """Resolve the user a Bearer token belongs to."""
+    if credentials is None:
+        raise UnauthenticatedError()
     claims = tokens.decode(credentials.credentials)
     return UserRepository(session).get_by_id(claims.user_id)
 
