@@ -1,9 +1,10 @@
 const THEMES = [
-  { banner: 'from-violet-300 via-indigo-400 to-[#172a54] dark:from-fuchsia-500 dark:via-violet-700 dark:to-indigo-950' },
-  { banner: 'from-rose-300 via-pink-400 to-[#172a54] dark:from-rose-500 dark:via-red-800 dark:to-stone-950' },
-  { banner: 'from-amber-200 via-rose-300 to-[#172a54] dark:from-amber-400 dark:via-orange-600 dark:to-red-950' },
-  { banner: 'from-emerald-200 via-teal-400 to-[#172a54] dark:from-emerald-400 dark:via-teal-700 dark:to-cyan-950' },
-  { banner: 'from-sky-200 via-sky-400 to-[#172a54] dark:from-cyan-400 dark:via-blue-700 dark:to-indigo-950' },
+  { banner: 'from-[#e6defa] to-[#cbbdec] dark:from-[#5b2a5e] dark:to-[#2e1430]' },
+  { banner: 'from-[#fbe1e7] to-[#f2c3cf] dark:from-[#6d1a2c] dark:to-[#360b15]' },
+  { banner: 'from-[#fdf3c4] to-[#f4e29a] dark:from-[#5a3a24] dark:to-[#2b1a0f]' },
+  { banner: 'from-[#e0f0e4] to-[#bfdcc8] dark:from-[#1f5a40] dark:to-[#0e2d20]' },
+  { banner: 'from-[#fde6d6] to-[#f7c9a9] dark:from-[#1f3a6b] dark:to-[#0c1a36]' },
+  { banner: 'from-[#fdf3c4] to-[#f4e29a] dark:from-[#3a3d44] dark:to-[#1c1d21]' },
 ]
 
 const KNOWN_THEME = {
