@@ -1,7 +1,7 @@
-const CURRENCY = 'USD'
+const CURRENCY = 'INR'
 const SELLING_FAST_AT = 10
 
-const priceFormat = new Intl.NumberFormat('en-US', { style: 'currency', currency: CURRENCY })
+const priceFormat = new Intl.NumberFormat('en-IN', { style: 'currency', currency: CURRENCY })
 const dateFormat = new Intl.DateTimeFormat('en-US', {
   weekday: 'short',
   day: 'numeric',
