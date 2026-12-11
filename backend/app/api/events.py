@@ -6,7 +6,7 @@ from fastapi import APIRouter
 
 from app.api.deps import AdminDep, CurrentUserDep, EventServiceDep, SessionDep
 from app.models.event import Event
-from app.schemas.events import CreateEventRequest, EventResponse
+from app.schemas.events import CreateEventRequest, EventResponse, UpdateEventRequest
 from app.services.event_service import EventDetails
 
 router = APIRouter(prefix="/api/events", tags=["events"])
@@ -28,3 +28,17 @@ def create_event(
 def list_events(_: CurrentUserDep, service: EventServiceDep) -> list[Event]:
     """List upcoming events, soonest first."""
     return service.list_upcoming()
+
+
+@router.put("/{event_id}", response_model=EventResponse)
+def update_event(
+    event_id: int,
+    payload: UpdateEventRequest,
+    _: AdminDep,
+    service: EventServiceDep,
+    session: SessionDep,
+) -> Event:
+    """Replace the details of an event (admin only)."""
+    event = service.update(event_id, EventDetails(**payload.model_dump()))
+    session.commit()
+    return event

@@ -47,3 +47,10 @@ class EventService:
     def list_upcoming(self) -> list[Event]:
         """Return the events that have not started yet, soonest first."""
         return self._events.list_upcoming(self._clock.now())
+
+    def update(self, event_id: int, details: EventDetails) -> Event:
+        """Replace the details of an event; the seat count is never touched here."""
+        event = self._events.get_by_id(event_id)
+        for field, value in _normalise(details).items():
+            setattr(event, field, value)
+        return self._events.save(event)

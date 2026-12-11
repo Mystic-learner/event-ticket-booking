@@ -72,3 +72,7 @@ class EventResponse(BaseModel):
     starts_at: AwareDatetime
     price: PriceNumber
     seats_available: int
+
+
+class UpdateEventRequest(EventFields):
+    """Payload for replacing the details of an event; the seat count cannot be sent."""

@@ -38,3 +38,8 @@ class EventRepository:
         """Return events that start after now, soonest first."""
         statement = select(Event).where(Event.starts_at > now).order_by(Event.starts_at, Event.id)
         return list(self._session.scalars(statement))
+
+    def save(self, event: Event) -> Event:
+        """Flush changes made to an existing event."""
+        self._session.flush()
+        return event
