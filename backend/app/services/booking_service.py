@@ -1,7 +1,7 @@
 """Booking rules."""
 
 from app.core.clock import Clock
-from app.models.booking import Booking
+from app.models.booking import Booking, BookingStatus
 from app.repositories.booking_repository import BookingRepository
 from app.repositories.event_repository import EventRepository
 
@@ -16,4 +16,15 @@ class BookingService:
 
     def book(self, user_id: int, event_id: int, tickets: int) -> Booking:
         """Book tickets for a user and return the booking."""
-        raise NotImplementedError
+        event = self._events.get_by_id(event_id)
+        self._events.reserve_seats(event, tickets)
+        booking = Booking(
+            user_id=user_id,
+            event_id=event.id,
+            tickets=tickets,
+            unit_price=event.price,
+            total_price=event.price * tickets,
+            booked_at=self._clock.now(),
+            status=BookingStatus.CONFIRMED.value,
+        )
+        return self._bookings.add(booking)
