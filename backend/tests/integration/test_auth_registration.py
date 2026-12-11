@@ -21,3 +21,12 @@ def test_register_stores_a_hashed_password_and_the_user_role(db_session: Session
     assert user.role == Role.USER
     assert user.password_hash != PASSWORD
     assert hasher.verify(PASSWORD, user.password_hash)
+
+
+def test_register_trims_the_name_and_lowercases_the_email(db_session: Session):
+    service = build_service(db_session, PasswordHasher())
+
+    user = service.register("  Asha Rao ", "  Asha@Example.COM ", PASSWORD)
+
+    assert user.name == "Asha Rao"
+    assert user.email == "asha@example.com"
