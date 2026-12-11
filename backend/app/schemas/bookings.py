@@ -1,14 +1,17 @@
 """Request and response bodies for the booking endpoints."""
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
+from app.models.event import MAX_SEATS
 from app.schemas.events import PriceNumber
 
 
 class BookEventRequest(BaseModel):
     """Payload for booking tickets."""
 
-    tickets: int
+    model_config = ConfigDict(extra="forbid")
+
+    tickets: int = Field(strict=True, ge=1, le=MAX_SEATS)
 
 
 class BookingResponse(BaseModel):
