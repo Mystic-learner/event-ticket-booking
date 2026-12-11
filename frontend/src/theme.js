@@ -35,3 +35,7 @@ export function iconFor(category) {
   const key = normalise(category)
   return Object.hasOwn(KNOWN_ICON, key) ? KNOWN_ICON[key] : 'ticket'
 }
+
+export function seedFor() {
+  throw new Error('not implemented')
+}

@@ -1,4 +1,4 @@
-import { iconFor, themeFor } from './theme'
+import { iconFor, seedFor, themeFor } from './theme'
 
 test('gives a category the same look whatever its letter case', () => {
   expect(themeFor('Concert')).toBe(themeFor('concert'))
@@ -19,4 +19,14 @@ test('picks a fitting icon and falls back to a ticket', () => {
   expect(iconFor('conference')).toBe('mic')
   expect(iconFor('zzz')).toBe('ticket')
   expect(iconFor('constructor')).toBe('ticket')
+})
+
+test('gives the same poster seed to the same name, always between 0 and 99', () => {
+  expect(seedFor('Rock Night')).toBe(seedFor('Rock Night'))
+  for (const name of ['Rock Night', 'Jazz Evening', 'Hamlet', 'x', '']) {
+    expect(seedFor(name)).toBeGreaterThanOrEqual(0)
+    expect(seedFor(name)).toBeLessThan(100)
+  }
+  expect(seedFor('')).toBe(0)
+  expect(seedFor(undefined)).toBe(0)
 })
