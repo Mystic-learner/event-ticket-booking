@@ -10,9 +10,11 @@ from sqlalchemy.orm import Session
 from app.core.errors import ForbiddenError, UnauthenticatedError
 from app.core.tokens import TokenService
 from app.models.user import Role, User
+from app.repositories.booking_repository import BookingRepository
 from app.repositories.event_repository import EventRepository
 from app.repositories.user_repository import UserRepository
 from app.services.auth_service import AuthService
+from app.services.booking_service import BookingService
 from app.services.event_service import EventService
 
 
@@ -74,3 +76,13 @@ def get_event_service(request: Request, session: SessionDep) -> EventService:
 
 
 EventServiceDep = Annotated[EventService, Depends(get_event_service)]
+
+
+def get_booking_service(request: Request, session: SessionDep) -> BookingService:
+    """Build the booking service on the request's session and the application clock."""
+    return BookingService(
+        BookingRepository(session), EventRepository(session), request.app.state.clock
+    )
+
+
+BookingServiceDep = Annotated[BookingService, Depends(get_booking_service)]

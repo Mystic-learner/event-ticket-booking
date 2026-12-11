@@ -8,6 +8,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.orm import sessionmaker
 
 from app.api.auth import router as auth_router
+from app.api.bookings import router as bookings_router
 from app.api.errors import register_exception_handlers
 from app.api.event_search import router as event_search_router
 from app.api.events import router as events_router
@@ -51,4 +52,5 @@ def create_app(
     app.include_router(auth_router)
     app.include_router(events_router)
     app.include_router(event_search_router)
+    app.include_router(bookings_router)
     return app
