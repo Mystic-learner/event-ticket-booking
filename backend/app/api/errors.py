@@ -5,11 +5,17 @@ from http import HTTPStatus
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.errors import AppError
 
 VALIDATION_ERROR_CODE = "VALIDATION_ERROR"
 UNNAMED_FIELD = "request"
+GENERIC_HTTP_ERROR_CODE = "HTTP_ERROR"
+HTTP_ERROR_CODES = {
+    HTTPStatus.NOT_FOUND: "NOT_FOUND",
+    HTTPStatus.METHOD_NOT_ALLOWED: "METHOD_NOT_ALLOWED",
+}
 
 
 def error_response(status_code: int, code: str, message: str) -> JSONResponse:
@@ -43,3 +49,8 @@ def register_exception_handlers(app: FastAPI) -> None:
             VALIDATION_ERROR_CODE,
             _describe_validation_error(exc),
         )
+
+    @app.exception_handler(StarletteHTTPException)
+    async def handle_http_error(_: Request, exc: StarletteHTTPException) -> JSONResponse:
+        code = HTTP_ERROR_CODES.get(exc.status_code, GENERIC_HTTP_ERROR_CODE)
+        return error_response(exc.status_code, code, str(exc.detail))
