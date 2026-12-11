@@ -1,6 +1,6 @@
 """Event management rules."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from decimal import Decimal
 
@@ -33,6 +33,23 @@ def _normalise(details: EventDetails) -> dict[str, object]:
         "starts_at": details.starts_at,
         "price": details.price,
     }
+
+
+def _clean_text(value: str | None) -> str | None:
+    """Trim the text and treat a blank value as not supplied."""
+    stripped = (value or "").strip()
+    return stripped or None
+
+
+def _clean(filters: EventFilter) -> EventFilter:
+    """Return the filters in canonical form: trimmed text, lowercase category."""
+    category = _clean_text(filters.category)
+    return replace(
+        filters,
+        name=_clean_text(filters.name),
+        venue=_clean_text(filters.venue),
+        category=category.lower() if category else None,
+    )
 
 
 class EventService:
@@ -70,4 +87,4 @@ class EventService:
 
     def search(self, filters: EventFilter) -> list[Event]:
         """Return upcoming events matching the filters, soonest first."""
-        raise NotImplementedError
+        return self._events.search(self._clock.now(), _clean(filters))
