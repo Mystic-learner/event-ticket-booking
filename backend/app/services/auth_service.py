@@ -1,7 +1,7 @@
 """Account registration and authentication rules."""
 
 from app.core.security import PasswordHasher
-from app.models.user import User
+from app.models.user import Role, User
 from app.repositories.user_repository import UserRepository
 
 
@@ -14,4 +14,10 @@ class AuthService:
 
     def register(self, name: str, email: str, password: str) -> User:
         """Create a regular user account; the role is never caller-controlled."""
-        raise NotImplementedError
+        user = User(
+            name=name,
+            email=email,
+            password_hash=self._hasher.hash(password),
+            role=Role.USER.value,
+        )
+        return self._users.add(user)
