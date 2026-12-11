@@ -20,3 +20,7 @@ class BookingRepository:
     def get_by_id(self, booking_id: int) -> Booking | None:
         """Find a booking by primary key."""
         return self._session.get(Booking, booking_id)
+
+    def mark_cancelled(self, booking: Booking) -> bool:
+        """Cancel a booking; return False if it was not confirmed."""
+        raise NotImplementedError
