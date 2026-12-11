@@ -2,6 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.engine import Engine
 
+from app.models.event import MAX_SEATS
 from tests.support.api import admin_headers
 from tests.support.events import seed_event
 
@@ -53,3 +54,17 @@ def test_add_seats_to_an_unknown_event_answers_404(client: TestClient, engine: E
 
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "EVENT_NOT_FOUND"
+
+
+def test_add_seats_refuses_to_exceed_the_per_event_limit(client: TestClient, engine: Engine):
+    event_id = seed_event(engine, seats_available=MAX_SEATS - 10)
+    headers = admin_headers(client, engine)
+    url = f"/api/events/{event_id}/add-seats"
+
+    refused = client.post(url, json={"seats": 11}, headers=headers)
+    accepted = client.post(url, json={"seats": 10}, headers=headers)
+
+    assert refused.status_code == 409
+    assert refused.json()["error"]["code"] == "SEAT_LIMIT_EXCEEDED"
+    assert accepted.status_code == 200
+    assert accepted.json()["seats_available"] == MAX_SEATS
