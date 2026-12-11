@@ -37,4 +37,8 @@ def apply_filters(statement: Select[tuple[Event]], filters: EventFilter) -> Sele
         statement = statement.where(_contains(Event.venue, filters.venue))
     if filters.category is not None:
         statement = statement.where(Event.category == filters.category)
+    if filters.min_price is not None:
+        statement = statement.where(Event.price >= filters.min_price)
+    if filters.max_price is not None:
+        statement = statement.where(Event.price <= filters.max_price)
     return statement
