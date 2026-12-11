@@ -30,3 +30,11 @@ test('gives the same poster seed to the same name, always between 0 and 99', () 
   expect(seedFor('')).toBe(0)
   expect(seedFor(undefined)).toBe(0)
 })
+
+test('gives every look its own colours for the dark theme', () => {
+  for (const category of ['concert', 'theatre', 'sports', 'conference', 'something odd']) {
+    const { banner } = themeFor(category)
+    expect(banner).toMatch(/(^| )from-/)
+    expect(banner).toMatch(/dark:from-/)
+  }
+})
