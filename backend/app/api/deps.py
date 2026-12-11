@@ -7,9 +7,9 @@ from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
-from app.core.errors import UnauthenticatedError
+from app.core.errors import ForbiddenError, UnauthenticatedError
 from app.core.tokens import TokenService
-from app.models.user import User
+from app.models.user import Role, User
 from app.repositories.user_repository import UserRepository
 from app.services.auth_service import AuthService
 
@@ -57,7 +57,9 @@ CurrentUserDep = Annotated[User, Depends(get_current_user)]
 
 
 def require_admin(user: CurrentUserDep) -> User:
-    """Return the authenticated user once the role check exists (stub: lets everyone in)."""
+    """Return the authenticated user if they are an admin, otherwise raise ForbiddenError."""
+    if user.role != Role.ADMIN.value:
+        raise ForbiddenError()
     return user
 
 
