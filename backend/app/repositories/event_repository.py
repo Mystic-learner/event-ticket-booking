@@ -98,5 +98,12 @@ class EventRepository:
         return True
 
     def release_seats(self, event: Event, tickets: int) -> None:
-        """Give seats back to an event."""
-        raise NotImplementedError
+        """Give seats back with one UPDATE so concurrent changes are not lost."""
+        statement = (
+            update(Event)
+            .where(Event.id == event.id)
+            .values(seats_available=Event.seats_available + tickets)
+            .execution_options(synchronize_session=False)
+        )
+        self._session.execute(statement)
+        self._session.refresh(event)
