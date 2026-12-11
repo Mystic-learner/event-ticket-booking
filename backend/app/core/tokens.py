@@ -6,6 +6,7 @@ from datetime import UTC, datetime, timedelta
 import jwt
 
 from app.core.clock import Clock
+from app.core.errors import UnauthenticatedError
 
 ALGORITHM = "HS256"
 REQUIRED_CLAIMS = ["sub", "iat", "exp"]
@@ -46,8 +47,11 @@ class TokenService:
             algorithms=[ALGORITHM],
             options={"verify_exp": False, "verify_iat": False, "require": REQUIRED_CLAIMS},
         )
-        return TokenClaims(
+        claims = TokenClaims(
             user_id=int(payload["sub"]),
             issued_at=datetime.fromtimestamp(payload["iat"], UTC),
             expires_at=datetime.fromtimestamp(payload["exp"], UTC),
         )
+        if claims.expires_at <= self._clock.now():
+            raise UnauthenticatedError("Token has expired")
+        return claims
