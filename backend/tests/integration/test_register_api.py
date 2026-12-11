@@ -42,3 +42,12 @@ def test_register_rejects_invalid_fields(client: TestClient, overrides: dict[str
 @pytest.mark.parametrize("password", ["a" * 8, "a" * 128])
 def test_register_accepts_passwords_at_the_length_limits(client: TestClient, password: str):
     assert register(client, password=password).status_code == 201
+
+
+def test_register_rejects_a_duplicate_email_in_any_case(client: TestClient):
+    assert register(client).status_code == 201
+
+    response = register(client, email="ASHA@example.com")
+
+    assert response.status_code == 409
+    assert response.json()["error"]["code"] == "DUPLICATE_EMAIL"
