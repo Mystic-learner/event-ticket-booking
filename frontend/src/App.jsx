@@ -1,5 +1,6 @@
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import { Link, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { useAuth } from './auth'
+import BookingsPage from './pages/BookingsPage'
 import EventsPage from './pages/EventsPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
@@ -13,6 +14,10 @@ function Layout() {
     <div className="min-h-screen bg-slate-100">
       <header className="flex flex-wrap items-center justify-between gap-2 bg-indigo-600 p-4 text-white">
         <p>Signed in as {user.name}</p>
+        <nav className="flex gap-4 font-semibold">
+          <Link to="/">Events</Link>
+          <Link to="/bookings">My Bookings</Link>
+        </nav>
         <button onClick={logout} className="rounded-md bg-white px-3 py-1 text-indigo-700">
           Log out
         </button>
@@ -31,6 +36,7 @@ export default function App() {
       <Route path="/register" element={<RegisterPage />} />
       <Route element={<Layout />}>
         <Route path="/" element={<EventsPage />} />
+        <Route path="/bookings" element={<BookingsPage />} />
       </Route>
     </Routes>
   )
