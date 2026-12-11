@@ -67,8 +67,8 @@ export default function EventCard({ event, onBook, children }) {
             </span>
           )}
         </div>
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 via-black/30 to-transparent px-4 pb-3 pt-10 dark:from-black/80">
-          <h2 className="font-display line-clamp-2 text-2xl font-bold leading-tight text-white">
+        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#0b1630]/90 via-[#0b1630]/40 to-transparent px-4 pb-3 pt-12 dark:from-black/80 dark:via-black/30">
+          <h2 className="font-display line-clamp-2 text-2xl font-bold leading-tight text-white drop-shadow-md">
             {event.name}
           </h2>
         </div>
