@@ -41,10 +41,10 @@ Source of truth: the Incubyte "TDD Kata: Event Ticket Booking System" brief. Upd
 | Per-event seat limit (1,000,000) on create and add-seats | done | backend/tests/integration/test_events_add_seats_api.py::test_add_seats_refuses_to_exceed_the_per_event_limit |
 | add-seats is admin only (401 anonymous, 403 user) | done | backend/tests/integration/test_events_add_seats_guards_api.py::test_add_seats_answers_403_for_regular_users |
 | **Bookings (all protected)** | | |
-| POST /api/events/:id/book with {"tickets": n}; seats decrease | todo (3) | |
-| Tickets must be a whole number >= 1 and <= seats available; seats unchanged on failure | todo (3) | |
-| Past events cannot be booked | todo (3) | |
-| Booking record: user, event, tickets, total price at booking time, booked at, status | todo (3) | |
+| POST /api/events/:id/book with {"tickets": n}; seats decrease | done | backend/tests/integration/test_booking_api.py::test_a_signed_in_user_books_tickets |
+| Tickets must be a whole number >= 1 and <= seats available; seats unchanged on failure | done | backend/tests/integration/test_booking_api.py::test_booking_rejects_invalid_ticket_counts_and_keeps_the_seats |
+| Past events cannot be booked | done | backend/tests/integration/test_booking_service.py::test_booking_a_started_event_is_refused |
+| Booking record: user, event, tickets, total price at booking time, booked at, status | done | backend/tests/integration/test_booking_service.py::test_booking_takes_seats_and_records_the_price_at_booking_time |
 | Concurrent bookings cannot oversell | todo (3) | |
 | POST /api/bookings/:id/cancel: owner only, before the event starts, seats returned, no double cancel | todo (4) | |
 | GET /api/bookings/me | todo (4) | |

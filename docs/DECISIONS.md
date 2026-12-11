@@ -52,3 +52,6 @@ One line each: decision - why - trade-off.
 - D-048 Search lives in its own router module and an EventFilter query object applied by one function - each filter is a small, separately tested addition - one more module.
 - D-049 A single event holds at most 1,000,000 seats, enforced by the request schemas and, for add-seats, inside the UPDATE (409 SEAT_LIMIT_EXCEEDED) - a huge count would overflow the integer column and end in a 500 - the database itself does not enforce the limit.
 - D-050 Add-seats is one UPDATE seats_available = seats_available + n with the limit in its WHERE clause - concurrent additions are never lost and cannot pass the limit - the service reads the event first only to give a clean 404.
+- D-051 A successful booking answers 201 with the booking - a new record is created - none.
+- D-052 A booking request is checked in this order: valid ticket count (422), event exists (404), not started (409), enough seats (409) - each failure gets one clear code - none.
+- D-053 Booking totals are Numeric(16,2) - the largest price times the largest ticket count does not fit a smaller column - none.
