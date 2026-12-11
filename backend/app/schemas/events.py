@@ -82,4 +82,6 @@ class UpdateEventRequest(EventFields):
 class AddSeatsRequest(BaseModel):
     """Payload for adding seats to an event."""
 
-    seats: int
+    model_config = ConfigDict(extra="forbid")
+
+    seats: int = Field(strict=True, ge=1, le=MAX_SEATS)
