@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../auth'
 import AdminActions from '../components/AdminActions'
 import BookingDialog from '../components/BookingDialog'
@@ -79,7 +80,11 @@ function EventsView({ query, sort, editing, setEditing, onClearFilters, onRetry 
           onCancel={() => setPending(null)}
         />
       )}
-      <Notices message={message} error={loadError ? '' : error} />
+      <Notices
+        message={message}
+        error={loadError ? '' : error}
+        action={message.startsWith('Booked') ? <Link to="/bookings">View my bookings</Link> : null}
+      />
       <ListStates
         items={items}
         loadError={loadError}

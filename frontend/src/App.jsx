@@ -2,6 +2,7 @@ import { NavLink, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { useAuth } from './auth'
 import Icon from './components/Icon'
 import ThemeToggle from './components/ThemeToggle'
+import UserMenu from './components/UserMenu'
 import BookingsPage from './pages/BookingsPage'
 import EventsPage from './pages/EventsPage'
 import LoginPage from './pages/LoginPage'
@@ -39,20 +40,10 @@ function Layout({ mode, onToggle }) {
             </nav>
           </div>
           <div className="flex items-center gap-3">
-            <ThemeToggle mode={mode} onToggle={onToggle} />
             {user.role === 'admin' && (
               <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-bold text-accent-text">Admin</span>
             )}
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-accent text-sm font-bold text-accent-fg">
-              {user.name.charAt(0).toUpperCase()}
-            </span>
-            <p className="hidden text-sm text-muted md:block">Signed in as {user.name}</p>
-            <button
-              onClick={logout}
-              className="rounded-full border border-line px-4 py-1.5 text-sm font-semibold hover:bg-surface-2"
-            >
-              Log out
-            </button>
+            <UserMenu user={user} mode={mode} onToggle={onToggle} onLogout={logout} />
           </div>
         </div>
       </header>
