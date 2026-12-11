@@ -2,6 +2,7 @@
 
 from app.core.clock import Clock
 from app.core.errors import (
+    BookingAlreadyCancelledError,
     BookingNotFoundError,
     CancellationClosedError,
     EventAlreadyStartedError,
@@ -52,6 +53,7 @@ class BookingService:
         event = self._events.get_by_id(booking.event_id)
         if event.starts_at <= self._clock.now():
             raise CancellationClosedError()
-        self._bookings.mark_cancelled(booking)
+        if not self._bookings.mark_cancelled(booking):
+            raise BookingAlreadyCancelledError()
         self._events.release_seats(event, booking.tickets)
         return booking
