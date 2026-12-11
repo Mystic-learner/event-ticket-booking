@@ -6,7 +6,12 @@ from fastapi import APIRouter
 
 from app.api.deps import AdminDep, CurrentUserDep, EventServiceDep, SessionDep
 from app.models.event import Event
-from app.schemas.events import CreateEventRequest, EventResponse, UpdateEventRequest
+from app.schemas.events import (
+    AddSeatsRequest,
+    CreateEventRequest,
+    EventResponse,
+    UpdateEventRequest,
+)
 from app.services.event_service import EventDetails
 
 router = APIRouter(prefix="/api/events", tags=["events"])
@@ -49,3 +54,17 @@ def delete_event(event_id: int, _: AdminDep, service: EventServiceDep, session: 
     """Delete an event (admin only)."""
     service.delete(event_id)
     session.commit()
+
+
+@router.post("/{event_id}/add-seats", response_model=EventResponse)
+def add_seats(
+    event_id: int,
+    payload: AddSeatsRequest,
+    _: AdminDep,
+    service: EventServiceDep,
+    session: SessionDep,
+) -> Event:
+    """Add seats to an event (admin only)."""
+    event = service.add_seats(event_id, payload.seats)
+    session.commit()
+    return event

@@ -106,3 +106,9 @@ class EventService:
         cleaned = _clean(filters)
         _check_ranges(cleaned)
         return self._events.search(self._clock.now(), cleaned)
+
+    def add_seats(self, event_id: int, seats: int) -> Event:
+        """Add seats to an event and return it with the new seat count."""
+        event = self._events.get_by_id(event_id)
+        self._events.add_seats(event, seats)
+        return event

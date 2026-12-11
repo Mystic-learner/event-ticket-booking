@@ -77,3 +77,9 @@ class EventResponse(BaseModel):
 
 class UpdateEventRequest(EventFields):
     """Payload for replacing the details of an event; the seat count cannot be sent."""
+
+
+class AddSeatsRequest(BaseModel):
+    """Payload for adding seats to an event."""
+
+    seats: int

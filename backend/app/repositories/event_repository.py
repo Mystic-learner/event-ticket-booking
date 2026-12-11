@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -58,3 +58,14 @@ class EventRepository:
         statement = select(Event).where(Event.starts_at > now)
         statement = apply_filters(statement, filters)
         return list(self._session.scalars(statement.order_by(Event.starts_at, Event.id)))
+
+    def add_seats(self, event: Event, seats: int) -> None:
+        """Increase the seat count with one UPDATE so concurrent additions cannot be lost."""
+        statement = (
+            update(Event)
+            .where(Event.id == event.id)
+            .values(seats_available=Event.seats_available + seats)
+            .execution_options(synchronize_session=False)
+        )
+        self._session.execute(statement)
+        self._session.refresh(event)
