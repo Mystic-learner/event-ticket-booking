@@ -27,3 +27,14 @@ def test_name_and_venue_match_case_insensitive_substrings_of_upcoming_events(db_
     assert search(db_session, venue="ARENA") == ["A"]
     assert search(db_session, name="night", venue="hall") == ["B"]
     assert search(db_session) == ["A", "B"]
+
+
+def test_percent_and_underscore_in_a_search_term_are_matched_literally(db_session: Session):
+    repository = EventRepository(db_session)
+    repository.add(build_event(code="A", name="100% Fun", starts_at=LATER))
+    repository.add(build_event(code="B", name="Plain night", starts_at=LATER))
+    repository.add(build_event(code="C", name="a_b gig", starts_at=LATER))
+    repository.add(build_event(code="D", name="axb gig", starts_at=LATER))
+
+    assert search(db_session, name="%") == ["A"]
+    assert search(db_session, name="a_b") == ["C"]
