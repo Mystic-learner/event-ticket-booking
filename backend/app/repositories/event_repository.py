@@ -6,7 +6,8 @@ from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.core.errors import DuplicateEventCodeError
+from app.core.errors import DuplicateEventCodeError, EventHasBookingsError
+from app.models.booking import Booking
 from app.models.event import MAX_SEATS, Event
 from app.repositories.event_filter import EventFilter, apply_filters
 
@@ -63,7 +64,10 @@ class EventRepository:
         return True
 
     def delete(self, event: Event) -> None:
-        """Remove an event."""
+        """Remove an event; raise EventHasBookingsError if anyone has booked it."""
+        booked = select(Booking.id).where(Booking.event_id == event.id).limit(1)
+        if self._session.scalar(booked) is not None:
+            raise EventHasBookingsError()
         self._session.delete(event)
         self._session.flush()
 
