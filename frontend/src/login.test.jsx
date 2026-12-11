@@ -47,7 +47,8 @@ test('logs out back to the login page', async () => {
   renderApp('/login')
   const user = await logIn()
 
-  await user.click(await screen.findByRole('button', { name: 'Log out' }))
+  await user.click(await screen.findByRole('button', { name: 'Account menu' }))
+  await user.click(await screen.findByRole('menuitem', { name: 'Log out' }))
 
   expect(await screen.findByRole('heading', { name: 'Log in' })).toBeInTheDocument()
   expect(localStorage.getItem('token')).toBeNull()

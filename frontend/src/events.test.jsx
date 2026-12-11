@@ -170,3 +170,12 @@ test('does not flag events with plenty of seats', async () => {
 
   expect(screen.queryByText('Selling fast')).not.toBeInTheDocument()
 })
+
+test('links to My Bookings after a successful booking', async () => {
+  const { user } = setup([EVENT], { 'POST /api/events/1/book': [201, { id: 5 }] })
+
+  await user.click(await screen.findByRole('button', { name: 'Book' }))
+  await user.click(await screen.findByRole('button', { name: 'Confirm booking' }))
+
+  expect(await screen.findByRole('link', { name: 'View my bookings' })).toHaveAttribute('href', '/bookings')
+})
