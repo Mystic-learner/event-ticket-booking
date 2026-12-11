@@ -6,7 +6,7 @@ from fastapi import APIRouter
 
 from app.api.deps import BookingServiceDep, CurrentUserDep, SessionDep
 from app.models.booking import Booking
-from app.schemas.bookings import BookEventRequest, BookingResponse
+from app.schemas.bookings import BookEventRequest, BookingResponse, MyBookingResponse
 
 router = APIRouter(tags=["bookings"])
 
@@ -37,3 +37,18 @@ def cancel_booking(
     booking = service.cancel(user.id, booking_id)
     session.commit()
     return booking
+
+
+@router.get("/api/bookings/me", response_model=list[MyBookingResponse])
+def my_bookings(user: CurrentUserDep, service: BookingServiceDep) -> list[MyBookingResponse]:
+    """List the signed-in user's bookings, newest first."""
+    return [
+        MyBookingResponse(
+            **BookingResponse.model_validate(item.booking).model_dump(),
+            event_name=item.event.name,
+            venue=item.event.venue,
+            starts_at=item.event.starts_at,
+            can_cancel=item.can_cancel,
+        )
+        for item in service.list_mine(user.id)
+    ]

@@ -1,5 +1,7 @@
 """Booking rules."""
 
+from dataclasses import dataclass
+
 from app.core.clock import Clock
 from app.core.errors import (
     BookingAlreadyCancelledError,
@@ -11,8 +13,18 @@ from app.core.errors import (
     NotEnoughSeatsError,
 )
 from app.models.booking import Booking, BookingStatus
+from app.models.event import Event
 from app.repositories.booking_repository import BookingRepository
 from app.repositories.event_repository import EventRepository
+
+
+@dataclass(frozen=True)
+class MyBooking:
+    """A booking together with its event and whether it can still be cancelled."""
+
+    booking: Booking
+    event: Event
+    can_cancel: bool
 
 
 class BookingService:
@@ -57,3 +69,15 @@ class BookingService:
             raise BookingAlreadyCancelledError()
         self._events.release_seats(event, booking.tickets)
         return booking
+
+    def list_mine(self, user_id: int) -> list[MyBooking]:
+        """Return the user's bookings, newest first."""
+        now = self._clock.now()
+        return [
+            MyBooking(
+                booking,
+                event,
+                booking.status == BookingStatus.CONFIRMED.value and event.starts_at > now,
+            )
+            for booking, event in self._bookings.list_for_user(user_id)
+        ]

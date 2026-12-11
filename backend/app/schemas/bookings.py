@@ -26,3 +26,12 @@ class BookingResponse(BaseModel):
     total_price: PriceNumber
     booked_at: AwareDatetime
     status: str
+
+
+class MyBookingResponse(BookingResponse):
+    """A booking in the owner's list, with the event it is for."""
+
+    event_name: str
+    venue: str
+    starts_at: AwareDatetime
+    can_cancel: bool
