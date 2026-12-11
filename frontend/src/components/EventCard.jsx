@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { availabilityBadge, formatDate, formatPrice, formatRelative, formatTime, seatLevel } from '../format'
 import { primaryButton } from '../ui'
 import Icon from './Icon'
@@ -32,6 +32,10 @@ export default function EventCard({ event, onBook, children }) {
   let hint = null
   if (!unavailable && event.seats_available <= MAX_PER_BOOKING) hint = `Only ${event.seats_available} left`
   else if (!unavailable && count >= cap) hint = `Max ${MAX_PER_BOOKING} per booking`
+
+  useEffect(() => {
+    if (cap >= 1 && Number(tickets) > cap) setTickets(String(cap))
+  }, [cap, tickets])
 
   function step(by) {
     const current = Number(tickets) || 1
