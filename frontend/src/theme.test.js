@@ -1,17 +1,29 @@
-import { iconFor, seedFor, themeFor } from './theme'
+import { iconFor, posterFor, seedFor } from './theme'
 
-test('gives a category the same look whatever its letter case', () => {
-  expect(themeFor('Concert')).toBe(themeFor('concert'))
+test('gives a category the same poster whatever its letter case', () => {
+  expect(posterFor('Concert', 'Rock Night')).toEqual(posterFor('concert', 'Rock Night'))
 })
 
-test('gives well-known categories different looks', () => {
-  expect(themeFor('concert').banner).not.toBe(themeFor('theatre').banner)
+test('gives each well-known category its own pattern', () => {
+  const patterns = ['concert', 'theatre', 'conference', 'sports'].map((category) => posterFor(category, 'x').pattern)
+
+  expect(new Set(patterns).size).toBe(4)
 })
 
-test('always returns a look, even for unknown or missing categories', () => {
-  expect(themeFor('something odd').banner).toEqual(expect.any(String))
-  expect(themeFor(undefined).banner).toEqual(expect.any(String))
-  expect(themeFor('constructor').banner).toEqual(expect.any(String))
+test('gives two events of the same category different posters', () => {
+  expect(posterFor('concert', 'Rock Night').gradient).not.toBe(posterFor('concert', 'Jazz Evening').gradient)
+})
+
+test('understands common category aliases', () => {
+  expect(posterFor('Theater', 'x').pattern).toBe(posterFor('theatre', 'x').pattern)
+  expect(posterFor('workshop', 'x').pattern).toBe(posterFor('conference', 'x').pattern)
+})
+
+test('always returns a poster, even for unknown or missing categories', () => {
+  for (const category of ['something odd', undefined, 'constructor']) {
+    expect(posterFor(category, 'x').pattern).toBe('confetti')
+    expect(posterFor(category, 'x').gradient).toEqual(expect.any(String))
+  }
 })
 
 test('picks a fitting icon and falls back to a ticket', () => {
@@ -29,12 +41,4 @@ test('gives the same poster seed to the same name, always between 0 and 99', () 
   }
   expect(seedFor('')).toBe(0)
   expect(seedFor(undefined)).toBe(0)
-})
-
-test('gives every look its own colours for the dark theme', () => {
-  for (const category of ['concert', 'theatre', 'sports', 'conference', 'something odd']) {
-    const { banner } = themeFor(category)
-    expect(banner).toMatch(/(^| )from-/)
-    expect(banner).toMatch(/dark:from-/)
-  }
 })
