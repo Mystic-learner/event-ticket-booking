@@ -49,11 +49,11 @@ Source of truth: the Incubyte "TDD Kata: Event Ticket Booking System" brief. Upd
 | POST /api/bookings/:id/cancel: owner only, before the event starts, seats returned, no double cancel | done | backend/tests/integration/test_booking_cancel_rules.py::test_only_the_owner_can_cancel |
 | GET /api/bookings/me | done | backend/tests/integration/test_my_bookings_api.py::test_my_bookings_show_the_event_and_whether_they_can_be_cancelled |
 | **Frontend (React, Tailwind, HTML5, CSS3)** | | |
-| Register and login forms | todo (5) | |
-| Dashboard of upcoming events, search and filter | todo (5) | |
-| Book button with ticket count; disabled when sold out or started | todo (5) | |
-| My Bookings with Cancel on cancellable bookings | todo (5) | |
-| Admin UI: add, update, delete events, add seats | todo (5) | |
+| Register and login forms | done | frontend/src/login.test.jsx |
+| Dashboard of upcoming events, search and filter | done | frontend/src/events.test.jsx |
+| Book button with ticket count; disabled when sold out or started | done | frontend/src/events.test.jsx |
+| My Bookings with Cancel on cancellable bookings | done | frontend/src/bookings.test.jsx |
+| Admin UI: add, update, delete events, add seats | done | frontend/src/admin.test.jsx |
 | Responsive, visually appealing design | todo (5) | |
 | **Process and deliverables** | | |
 | Red-Green-Refactor history, high coverage | in progress | git log |
