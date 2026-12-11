@@ -109,3 +109,11 @@ class BookingNotFoundError(AppError):
     code = "BOOKING_NOT_FOUND"
     status_code = HTTPStatus.NOT_FOUND
     default_message = "Booking not found"
+
+
+class CancellationClosedError(AppError):
+    """The event has started, so the booking can no longer be cancelled."""
+
+    code = "CANCELLATION_CLOSED"
+    status_code = HTTPStatus.CONFLICT
+    default_message = "Bookings cannot be cancelled once the event has started"
