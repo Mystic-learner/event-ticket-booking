@@ -1,6 +1,7 @@
 """Booking rules."""
 
 from app.core.clock import Clock
+from app.core.errors import EventNotFoundError
 from app.models.booking import Booking, BookingStatus
 from app.repositories.booking_repository import BookingRepository
 from app.repositories.event_repository import EventRepository
@@ -17,6 +18,8 @@ class BookingService:
     def book(self, user_id: int, event_id: int, tickets: int) -> Booking:
         """Book tickets for a user and return the booking."""
         event = self._events.get_by_id(event_id)
+        if event is None:
+            raise EventNotFoundError()
         self._events.reserve_seats(event, tickets)
         booking = Booking(
             user_id=user_id,
