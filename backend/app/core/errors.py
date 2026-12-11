@@ -1,0 +1,23 @@
+"""Domain errors carrying the code and HTTP status of the uniform error body."""
+
+from http import HTTPStatus
+
+
+class AppError(Exception):
+    """Base class for every error the API reports with the uniform error body."""
+
+    code: str = "INTERNAL_ERROR"
+    status_code: int = HTTPStatus.INTERNAL_SERVER_ERROR
+    default_message: str = "Unexpected error"
+
+    def __init__(self, message: str | None = None) -> None:
+        self.message = message or self.default_message
+        super().__init__(self.message)
+
+
+class UnauthenticatedError(AppError):
+    """The request carries no valid credentials."""
+
+    code = "UNAUTHENTICATED"
+    status_code = HTTPStatus.UNAUTHORIZED
+    default_message = "Authentication required"
