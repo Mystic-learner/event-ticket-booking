@@ -69,3 +69,11 @@ class InvalidSearchError(AppError):
     code = "INVALID_SEARCH"
     status_code = HTTPStatus.UNPROCESSABLE_ENTITY
     default_message = "The search criteria are not valid"
+
+
+class SeatLimitExceededError(AppError):
+    """Adding these seats would take the event over the per-event limit."""
+
+    code = "SEAT_LIMIT_EXCEEDED"
+    status_code = HTTPStatus.CONFLICT
+    default_message = "Adding these seats would exceed the maximum seats per event"

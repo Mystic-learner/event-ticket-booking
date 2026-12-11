@@ -7,7 +7,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.errors import DuplicateEventCodeError
-from app.models.event import Event
+from app.models.event import MAX_SEATS, Event
 from app.repositories.event_filter import EventFilter, apply_filters
 
 
@@ -39,6 +39,34 @@ class EventRepository:
         statement = select(Event).where(Event.starts_at > now).order_by(Event.starts_at, Event.id)
         return list(self._session.scalars(statement))
 
+    def search(self, now: datetime, filters: EventFilter) -> list[Event]:
+        """Return upcoming events matching every supplied filter, soonest first."""
+        statement = select(Event).where(Event.starts_at > now)
+        statement = apply_filters(statement, filters)
+        return list(self._session.scalars(statement.order_by(Event.starts_at, Event.id)))
+
+    def add_seats(self, event: Event, seats: int) -> bool:
+        """Add seats with one UPDATE; return False if the per-event limit would be exceeded.
+
+        The arithmetic and the limit check both happen inside the UPDATE, so concurrent
+        additions cannot overwrite each other or slip past the limit.
+        """
+        statement = (
+            update(Event)
+            .where(Event.id == event.id, Event.seats_available + seats <= MAX_SEATS)
+            .values(seats_available=Event.seats_available + seats)
+            .execution_options(synchronize_session=False)
+        )
+        if self._session.execute(statement).rowcount == 0:
+            return False
+        self._session.refresh(event)
+        return True
+
+    def delete(self, event: Event) -> None:
+        """Remove an event."""
+        self._session.delete(event)
+        self._session.flush()
+
     def _flush(self, event: Event) -> Event:
         """Write pending changes, translating a unique-code violation to a domain error."""
         try:
@@ -47,25 +75,3 @@ class EventRepository:
             self._session.rollback()
             raise DuplicateEventCodeError() from error
         return event
-
-    def delete(self, event: Event) -> None:
-        """Remove an event."""
-        self._session.delete(event)
-        self._session.flush()
-
-    def search(self, now: datetime, filters: EventFilter) -> list[Event]:
-        """Return upcoming events matching every supplied filter, soonest first."""
-        statement = select(Event).where(Event.starts_at > now)
-        statement = apply_filters(statement, filters)
-        return list(self._session.scalars(statement.order_by(Event.starts_at, Event.id)))
-
-    def add_seats(self, event: Event, seats: int) -> None:
-        """Increase the seat count with one UPDATE so concurrent additions cannot be lost."""
-        statement = (
-            update(Event)
-            .where(Event.id == event.id)
-            .values(seats_available=Event.seats_available + seats)
-            .execution_options(synchronize_session=False)
-        )
-        self._session.execute(statement)
-        self._session.refresh(event)

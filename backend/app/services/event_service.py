@@ -5,7 +5,7 @@ from datetime import datetime
 from decimal import Decimal
 
 from app.core.clock import Clock
-from app.core.errors import EventNotFoundError, InvalidSearchError
+from app.core.errors import EventNotFoundError, InvalidSearchError, SeatLimitExceededError
 from app.models.event import Event
 from app.repositories.event_filter import EventFilter
 from app.repositories.event_repository import EventRepository
@@ -110,5 +110,6 @@ class EventService:
     def add_seats(self, event_id: int, seats: int) -> Event:
         """Add seats to an event and return it with the new seat count."""
         event = self._get(event_id)
-        self._events.add_seats(event, seats)
+        if not self._events.add_seats(event, seats):
+            raise SeatLimitExceededError()
         return event
