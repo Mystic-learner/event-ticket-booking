@@ -61,3 +61,11 @@ class EventNotFoundError(AppError):
     code = "EVENT_NOT_FOUND"
     status_code = HTTPStatus.NOT_FOUND
     default_message = "Event not found"
+
+
+class InvalidSearchError(AppError):
+    """The search criteria contradict each other."""
+
+    code = "INVALID_SEARCH"
+    status_code = HTTPStatus.UNPROCESSABLE_ENTITY
+    default_message = "The search criteria are not valid"
