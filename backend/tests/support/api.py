@@ -16,3 +16,9 @@ def register(client: TestClient, **overrides: object) -> Response:
 def login(client: TestClient, email: str = EMAIL, password: str = PASSWORD) -> Response:
     """Log in with the given credentials."""
     return client.post("/api/auth/login", json={"email": email, "password": password})
+
+
+def login_headers(client: TestClient) -> dict[str, str]:
+    """Log in as the default user and return the Authorization header for later requests."""
+    token = login(client).json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
