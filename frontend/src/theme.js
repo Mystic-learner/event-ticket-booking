@@ -79,4 +79,3 @@ export function iconFor(category) {
   return key && Object.hasOwn(ICONS, key) ? ICONS[key] : 'ticket'
 }
 
-export const themeFor = (category) => ({ banner: posterFor(category, '').gradient })

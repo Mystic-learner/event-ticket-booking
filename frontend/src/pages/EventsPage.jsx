@@ -3,19 +3,22 @@ import { useAuth } from '../auth'
 import AdminActions from '../components/AdminActions'
 import EventCard from '../components/EventCard'
 import EventForm from '../components/EventForm'
+import ListStates from '../components/ListStates'
 import Notices from '../components/Notices'
 import SearchForm from '../components/SearchForm'
-import { primaryButton } from '../ui'
+import { EventCardSkeleton } from '../components/Skeletons'
+import { primaryButton, secondaryButton } from '../ui'
 import { useList } from '../useList'
 
-export default function EventsPage() {
+const GRID = 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+
+function EventsView({ query, editing, setEditing, onClearFilters, onRetry }) {
   const { user } = useAuth()
-  const [query, setQuery] = useState('')
-  const [editing, setEditing] = useState(null)
   const { items, message, error, send } = useList(
     query ? `/api/events/search?${query}` : '/api/events',
   )
   const isAdmin = user.role === 'admin'
+  const loadError = items?.length ? '' : error
 
   function book(event, tickets) {
     const noun = tickets === 1 ? 'ticket' : 'tickets'
@@ -43,22 +46,7 @@ export default function EventsPage() {
   }
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm font-bold uppercase tracking-widest text-accent">Live events</p>
-          <h1 className="font-display mt-1 text-4xl font-bold tracking-tight text-fg sm:text-5xl">
-            Upcoming events
-          </h1>
-          <p className="mt-2 text-muted">Pick a night, choose your tickets, done.</p>
-        </div>
-        {isAdmin && (
-          <button onClick={() => setEditing({ event: null })} className={primaryButton}>
-            Add event
-          </button>
-        )}
-      </div>
-      <SearchForm onSearch={setQuery} />
+    <>
       {editing && (
         <EventForm
           key={editing.event?.id ?? 'new'}
@@ -67,31 +55,93 @@ export default function EventsPage() {
           onClose={() => setEditing(null)}
         />
       )}
-      <Notices message={message} error={error} />
-      {items === null && <p className="text-muted">Loading events...</p>}
-      {items && items.length > 0 && (
-        <p className="text-sm font-medium text-muted">
-          {items.length} {items.length === 1 ? 'event' : 'events'}
-        </p>
+      <Notices message={message} error={loadError ? '' : error} />
+      <ListStates
+        items={items}
+        loadError={loadError}
+        onRetry={onRetry}
+        loadingText="Loading events..."
+        errorTitle="Couldn't load events"
+        skeleton={
+          <div className={GRID}>
+            {[0, 1, 2, 3].map((slot) => (
+              <EventCardSkeleton key={slot} />
+            ))}
+          </div>
+        }
+      >
+        <div className="rounded-card border-2 border-dashed border-line p-12 text-center">
+          <p className="font-display text-xl font-bold text-fg">No events found.</p>
+          <p className="mt-1 text-sm text-muted">
+            {query ? 'No events match your filters.' : 'New events will show up here.'}
+          </p>
+          {query && (
+            <button type="button" onClick={onClearFilters} className={`mt-4 ${secondaryButton}`}>
+              Clear filters
+            </button>
+          )}
+        </div>
+      </ListStates>
+      {items?.length > 0 && (
+        <>
+          <p aria-live="polite" className="text-sm font-medium text-muted">
+            {items.length} {items.length === 1 ? 'event' : 'events'}
+          </p>
+          <div className={GRID}>
+            {items.map((event) => (
+              <EventCard key={event.id} event={event} onBook={book}>
+                {isAdmin && (
+                  <AdminActions
+                    onEdit={() => setEditing({ event })}
+                    onDelete={() => remove(event)}
+                    onAddSeats={(seats) => addSeats(event, seats)}
+                  />
+                )}
+              </EventCard>
+            ))}
+          </div>
+        </>
       )}
-      {items?.length === 0 && (
-        <p className="rounded-3xl border-2 border-dashed border-line p-12 text-center text-muted">
-          No events found.
-        </p>
-      )}
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {items?.map((event) => (
-          <EventCard key={event.id} event={event} onBook={book}>
-            {isAdmin && (
-              <AdminActions
-                onEdit={() => setEditing({ event })}
-                onDelete={() => remove(event)}
-                onAddSeats={(seats) => addSeats(event, seats)}
-              />
-            )}
-          </EventCard>
-        ))}
+    </>
+  )
+}
+
+export default function EventsPage() {
+  const { user } = useAuth()
+  const [query, setQuery] = useState('')
+  const [searchKey, setSearchKey] = useState(0)
+  const [attempt, setAttempt] = useState(0)
+  const [editing, setEditing] = useState(null)
+  const isAdmin = user.role === 'admin'
+
+  function clearFilters() {
+    setQuery('')
+    setSearchKey((key) => key + 1)
+  }
+
+  return (
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-sm font-bold uppercase tracking-widest text-accent-text">Live events</p>
+          <h1 className="font-display mt-1 text-4xl font-bold tracking-tight text-fg sm:text-5xl">Upcoming events</h1>
+          <p className="mt-2 text-muted">Pick a night, choose your tickets, done.</p>
+        </div>
+        {isAdmin && (
+          <button onClick={() => setEditing({ event: null })} className={primaryButton}>
+            Add event
+          </button>
+        )}
       </div>
+      <SearchForm key={searchKey} onSearch={setQuery} />
+      <EventsView
+        key={attempt}
+        query={query}
+        editing={editing}
+        setEditing={setEditing}
+        onClearFilters={clearFilters}
+        onRetry={() => setAttempt((count) => count + 1)}
+      />
     </div>
   )
 }
