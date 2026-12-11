@@ -85,3 +85,11 @@ class EventAlreadyStartedError(AppError):
     code = "EVENT_ALREADY_STARTED"
     status_code = HTTPStatus.CONFLICT
     default_message = "This event has already started"
+
+
+class NotEnoughSeatsError(AppError):
+    """Fewer seats remain than were requested."""
+
+    code = "NOT_ENOUGH_SEATS"
+    status_code = HTTPStatus.CONFLICT
+    default_message = "Not enough seats are available"
