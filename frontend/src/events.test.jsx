@@ -76,3 +76,17 @@ test('disables booking for a started event', async () => {
 
   expect(await screen.findByRole('button', { name: 'Started' })).toBeDisabled()
 })
+
+test('flags events that are nearly sold out', async () => {
+  setup([{ ...EVENT, seats_available: 3 }])
+
+  expect(await screen.findByText('Selling fast')).toBeInTheDocument()
+})
+
+test('does not flag events with plenty of seats', async () => {
+  setup([{ ...EVENT, seats_available: 50 }])
+
+  await screen.findByRole('heading', { name: 'Rock Night' })
+
+  expect(screen.queryByText('Selling fast')).not.toBeInTheDocument()
+})
