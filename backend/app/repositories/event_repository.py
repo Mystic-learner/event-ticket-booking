@@ -36,4 +36,5 @@ class EventRepository:
 
     def list_upcoming(self, now: datetime) -> list[Event]:
         """Return events that start after now, soonest first."""
-        raise NotImplementedError
+        statement = select(Event).where(Event.starts_at > now).order_by(Event.starts_at, Event.id)
+        return list(self._session.scalars(statement))
