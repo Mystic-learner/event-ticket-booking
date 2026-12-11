@@ -34,3 +34,14 @@ def test_cancellation_closes_when_the_event_starts(db_session: Session):
         build_booking_service(db_session, clock).cancel(user_id, booking.id)
 
     assert event.seats_available == 7
+
+
+def test_a_booking_cannot_be_cancelled_twice(db_session: Session):
+    user_id, event, booking = booked_event(db_session)
+    service = build_booking_service(db_session)
+    service.cancel(user_id, booking.id)
+
+    with pytest.raises(errors.BookingAlreadyCancelledError):
+        service.cancel(user_id, booking.id)
+
+    assert event.seats_available == 10

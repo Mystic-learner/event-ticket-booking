@@ -117,3 +117,11 @@ class CancellationClosedError(AppError):
     code = "CANCELLATION_CLOSED"
     status_code = HTTPStatus.CONFLICT
     default_message = "Bookings cannot be cancelled once the event has started"
+
+
+class BookingAlreadyCancelledError(AppError):
+    """The booking was cancelled before."""
+
+    code = "BOOKING_ALREADY_CANCELLED"
+    status_code = HTTPStatus.CONFLICT
+    default_message = "This booking is already cancelled"
