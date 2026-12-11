@@ -163,9 +163,9 @@ export default function EventsPage() {
           </button>
         )}
       </div>
-      <SearchForm key={searchKey} facets={facets} onChange={setCriteria} />
+      <SearchForm key={`search-${searchKey}`} facets={facets} onChange={setCriteria} />
       <EventsView
-        key={attempt}
+        key={`events-${attempt}`}
         query={criteria.query}
         sort={criteria.sort}
         editing={editing}
