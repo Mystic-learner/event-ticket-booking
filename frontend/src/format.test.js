@@ -1,8 +1,8 @@
 import { availabilityBadge, formatDate, formatPrice } from './format'
 
 test('formats prices with two decimals and a currency symbol', () => {
-  expect(formatPrice(45.5)).toBe('$45.50')
-  expect(formatPrice(100)).toBe('$100.00')
+  expect(formatPrice(45.5)).toBe('₹45.50')
+  expect(formatPrice(100)).toBe('₹100.00')
 })
 
 test('formats dates in a readable way', () => {
