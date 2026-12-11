@@ -21,7 +21,7 @@ function Layout({ mode, onToggle }) {
   return (
     <div className="min-h-screen bg-bg text-fg">
       <header className="sticky top-0 z-10 border-b border-line bg-bg/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2.5">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent text-accent-fg">
@@ -56,7 +56,7 @@ function Layout({ mode, onToggle }) {
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-10">
+      <main className="mx-auto max-w-7xl px-4 py-10">
         <Outlet />
       </main>
     </div>
