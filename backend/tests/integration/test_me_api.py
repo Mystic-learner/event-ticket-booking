@@ -43,3 +43,12 @@ def test_me_rejects_an_expired_token(client: TestClient, clock: FixedClock, sett
 
     assert response.status_code == 401
     assert response.json()["error"]["code"] == "UNAUTHENTICATED"
+
+
+def test_me_rejects_a_valid_token_for_a_user_that_does_not_exist(client: TestClient):
+    token = client.app.state.token_service.issue(user_id=9999)
+
+    response = client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"})
+
+    assert response.status_code == 401
+    assert response.json()["error"]["code"] == "UNAUTHENTICATED"
