@@ -36,6 +36,8 @@ export function iconFor(category) {
   return Object.hasOwn(KNOWN_ICON, key) ? KNOWN_ICON[key] : 'ticket'
 }
 
-export function seedFor() {
-  throw new Error('not implemented')
+export function seedFor(text) {
+  let hash = 0
+  for (const character of String(text ?? '')) hash = (hash * 31 + character.charCodeAt(0)) % 100
+  return hash
 }
