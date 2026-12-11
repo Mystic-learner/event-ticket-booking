@@ -37,3 +37,11 @@ class InvalidCredentialsError(AppError):
     code = "INVALID_CREDENTIALS"
     status_code = HTTPStatus.UNAUTHORIZED
     default_message = "Invalid email or password"
+
+
+class ForbiddenError(AppError):
+    """The caller is authenticated but not allowed to do this."""
+
+    code = "FORBIDDEN"
+    status_code = HTTPStatus.FORBIDDEN
+    default_message = "You do not have permission to perform this action"

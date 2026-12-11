@@ -54,3 +54,11 @@ def get_current_user(credentials: BearerDep, tokens: TokenServiceDep, session: S
 
 
 CurrentUserDep = Annotated[User, Depends(get_current_user)]
+
+
+def require_admin(user: CurrentUserDep) -> User:
+    """Return the authenticated user once the role check exists (stub: lets everyone in)."""
+    return user
+
+
+AdminDep = Annotated[User, Depends(require_admin)]
