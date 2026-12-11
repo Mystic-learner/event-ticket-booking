@@ -25,7 +25,8 @@ class EventFilter:
 
 def _contains(column: ColumnElement[str], text: str) -> ColumnElement[bool]:
     """Case-insensitive substring match."""
-    return func.lower(column).like(f"%{text.lower()}%")
+    escaped = text.lower().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return func.lower(column).like(f"%{escaped}%", escape="\\")
 
 
 def apply_filters(statement: Select[tuple[Event]], filters: EventFilter) -> Select[tuple[Event]]:
