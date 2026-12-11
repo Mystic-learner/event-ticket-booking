@@ -34,3 +34,7 @@ class BookingService:
             status=BookingStatus.CONFIRMED.value,
         )
         return self._bookings.add(booking)
+
+    def cancel(self, user_id: int, booking_id: int) -> Booking:
+        """Cancel a booking and give its seats back."""
+        raise NotImplementedError
