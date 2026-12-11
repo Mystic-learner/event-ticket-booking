@@ -19,3 +19,9 @@ One line each: decision - why - trade-off.
 - D-015 Migrations are hand-written with explicit constraint names and a test compares migrated tables and columns with the models - catches drift between models and migrations - constraint names must be kept in sync by hand.
 - D-016 Starlette TestClient prints an httpx deprecation warning - accepted for now, no functional impact - revisit if a replacement is required.
 - D-017 The lint helper runs ruff with --fix - import-order nits do not break red/green steps - it can delete an import that is declared before its first use, so imports are added in the same write as their first use.
+- D-018 The route handler owns the transaction boundary (one commit per request) and the session dependency closes, and so rolls back, unfinished work - services stay unaware of commits and any error discards partial changes - every writing handler must remember to commit.
+- D-019 Registration rejects unknown fields, including role, with 422 instead of silently ignoring them - a privilege-escalation attempt becomes visible and testable - clients sending extra fields get an error.
+- D-020 Login runs a decoy Argon2 verification for unknown emails - response times do not reveal which accounts exist - one extra hash per failed unknown-email login; the decoy hash is computed once per hasher.
+- D-021 Login accepts any non-empty password up to 128 characters and answers every credential failure with one generic error - no account enumeration, bounded hashing cost - none.
+- D-022 Settings, engine, clock, hasher and token service hang off app.state and can be injected through create_app - tests inject a FixedClock and the test database without monkeypatching - state lives per app instance.
+- D-023 Two commits pin behaviour that earlier tests already drove (duplicate email over HTTP, generic login failure over HTTP) - no honest red exists for them - they are labelled as API-level coverage, not as red/green.

@@ -17,7 +17,12 @@ Live table: brief requirement | status | test (file::name). Updated every phase.
 | User email unique, case-insensitive | done | backend/tests/integration/test_user_repository.py::test_a_second_user_whose_email_differs_only_by_case_is_rejected |
 | Registration hashes password and assigns role user | done | backend/tests/integration/test_auth_registration.py::test_register_stores_a_hashed_password_and_the_user_role |
 | Alembic migrations create the declared schema | done | backend/tests/integration/test_migrations.py::test_upgrade_head_creates_every_table_and_column_the_models_declare |
-| POST /api/auth/register (201), never accepts a role | todo (batch 1C) | |
-| POST /api/auth/login, generic INVALID_CREDENTIALS | todo (batch 1C) | |
-| GET /api/auth/me and role guard | todo (batch 1C) | |
-| Password length 8-128 | todo (batch 1C) | |
+| POST /api/auth/register returns 201 and never exposes the password | done | backend/tests/integration/test_register_api.py::test_register_creates_a_user_and_never_returns_the_password |
+| Registration never accepts a role (mass assignment) | done | backend/tests/integration/test_register_api.py::test_register_rejects_a_role_and_creates_no_account |
+| Duplicate email (any case) gives 409 DUPLICATE_EMAIL | done | backend/tests/integration/test_register_api.py::test_register_rejects_a_duplicate_email_in_any_case |
+| POST /api/auth/login returns access_token, token_type and user | done | backend/tests/integration/test_login_api.py::test_login_returns_a_bearer_token_for_the_user |
+| Same generic INVALID_CREDENTIALS for wrong email or wrong password | done | backend/tests/integration/test_login_api.py::test_wrong_password_and_unknown_email_get_the_same_401_response |
+| Unknown email costs a password verification (no timing leak) | done | backend/tests/integration/test_auth_timing.py::test_an_unknown_email_still_costs_one_password_verification |
+| Login payload bounds enforced | done | backend/tests/integration/test_login_api.py::test_login_rejects_incomplete_or_oversized_payloads |
+| GET /api/auth/me and role guard | todo (batch 1D) | |
+| Password length 8-128 on registration | done | backend/tests/integration/test_register_api.py::test_register_rejects_invalid_fields |
