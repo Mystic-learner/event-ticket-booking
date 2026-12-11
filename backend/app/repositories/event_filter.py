@@ -41,4 +41,8 @@ def apply_filters(statement: Select[tuple[Event]], filters: EventFilter) -> Sele
         statement = statement.where(Event.price >= filters.min_price)
     if filters.max_price is not None:
         statement = statement.where(Event.price <= filters.max_price)
+    if filters.date_from is not None:
+        statement = statement.where(Event.starts_at >= filters.date_from)
+    if filters.date_to is not None:
+        statement = statement.where(Event.starts_at <= filters.date_to)
     return statement
