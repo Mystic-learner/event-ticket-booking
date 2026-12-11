@@ -44,3 +44,12 @@ def test_add_seats_rejects_invalid_counts_and_changes_nothing(
     assert response.json()["error"]["code"] == "VALIDATION_ERROR"
     listed = client.get("/api/events", headers=headers).json()
     assert [event["seats_available"] for event in listed] == [40]
+
+
+def test_add_seats_to_an_unknown_event_answers_404(client: TestClient, engine: Engine):
+    response = client.post(
+        "/api/events/999/add-seats", json={"seats": 5}, headers=admin_headers(client, engine)
+    )
+
+    assert response.status_code == 404
+    assert response.json()["error"]["code"] == "EVENT_NOT_FOUND"
