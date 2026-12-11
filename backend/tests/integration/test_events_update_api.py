@@ -62,3 +62,13 @@ def test_update_rejects_a_code_used_by_another_event(client: TestClient, engine:
 
     assert response.status_code == 409
     assert response.json()["error"]["code"] == "DUPLICATE_EVENT_CODE"
+
+
+def test_update_of_an_unknown_event_answers_404(client: TestClient, engine: Engine):
+    payload = event_payload()
+    del payload["seats_available"]
+
+    response = client.put("/api/events/999", json=payload, headers=admin_headers(client, engine))
+
+    assert response.status_code == 404
+    assert response.json()["error"]["code"] == "EVENT_NOT_FOUND"
