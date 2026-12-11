@@ -21,3 +21,7 @@ class AuthService:
             role=Role.USER.value,
         )
         return self._users.add(user)
+
+    def authenticate(self, email: str, password: str) -> User:
+        """Return the user whose credentials match or raise InvalidCredentialsError."""
+        raise NotImplementedError

@@ -29,3 +29,11 @@ class DuplicateEmailError(AppError):
     code = "DUPLICATE_EMAIL"
     status_code = HTTPStatus.CONFLICT
     default_message = "An account with this email already exists"
+
+
+class InvalidCredentialsError(AppError):
+    """The email or password is wrong; deliberately never says which."""
+
+    code = "INVALID_CREDENTIALS"
+    status_code = HTTPStatus.UNAUTHORIZED
+    default_message = "Invalid email or password"
