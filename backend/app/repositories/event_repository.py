@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import DuplicateEventCodeError
 from app.models.event import Event
+from app.repositories.event_filter import EventFilter
 
 
 class EventRepository:
@@ -51,3 +52,7 @@ class EventRepository:
         """Remove an event."""
         self._session.delete(event)
         self._session.flush()
+
+    def search(self, now: datetime, filters: EventFilter) -> list[Event]:
+        """Return upcoming events matching every supplied filter, soonest first."""
+        raise NotImplementedError

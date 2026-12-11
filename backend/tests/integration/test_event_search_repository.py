@@ -1,0 +1,29 @@
+from datetime import UTC, datetime, timedelta
+
+from sqlalchemy.orm import Session
+
+from app.repositories.event_filter import EventFilter
+from app.repositories.event_repository import EventRepository
+from tests.support.events import build_event
+
+NOW = datetime(2026, 1, 1, 12, 0, tzinfo=UTC)
+LATER = NOW + timedelta(days=1)
+
+
+def search(session: Session, **criteria: object) -> list[str]:
+    """Codes of the upcoming events matching the criteria, in result order."""
+    events = EventRepository(session).search(NOW, EventFilter(**criteria))
+    return [event.code for event in events]
+
+
+def test_name_and_venue_match_case_insensitive_substrings_of_upcoming_events(db_session: Session):
+    repository = EventRepository(db_session)
+    repository.add(build_event(code="A", name="Rock Night", venue="Grand Arena", starts_at=LATER))
+    repository.add(build_event(code="B", name="Jazz Night", venue="Blue Hall", starts_at=LATER))
+    past = NOW - timedelta(days=1)
+    repository.add(build_event(code="C", name="Rock Revival", venue="Old Arena", starts_at=past))
+
+    assert search(db_session, name="rOCK") == ["A"]
+    assert search(db_session, venue="ARENA") == ["A"]
+    assert search(db_session, name="night", venue="hall") == ["B"]
+    assert search(db_session) == ["A", "B"]
