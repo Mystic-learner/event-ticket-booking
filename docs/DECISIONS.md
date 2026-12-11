@@ -25,3 +25,9 @@ One line each: decision - why - trade-off.
 - D-021 Login accepts any non-empty password up to 128 characters and answers every credential failure with one generic error - no account enumeration, bounded hashing cost - none.
 - D-022 Settings, engine, clock, hasher and token service hang off app.state and can be injected through create_app - tests inject a FixedClock and the test database without monkeypatching - state lives per app instance.
 - D-023 Two commits pin behaviour that earlier tests already drove (duplicate email over HTTP, generic login failure over HTTP) - no honest red exists for them - they are labelled as API-level coverage, not as red/green.
+- D-024 The role is read from the database on every request and is not a token claim - demotion or deletion takes effect immediately - one extra query per authenticated request.
+- D-025 HTTPBearer runs with auto_error off and our own UnauthenticatedError - every auth failure keeps the uniform error body - we own the missing-header handling and its tests.
+- D-026 Authenticated but unauthorised callers get 403 FORBIDDEN, unauthenticated callers get 401 - the standard split - clients can tell a re-login from a permissions problem.
+- D-027 The admin guard is tested through a test-only route mounted in the fixture - no admin endpoint exists yet - the first real admin route in Phase 2 should reuse AdminDep and get its own test.
+- D-028 CORS uses an explicit origin list from settings, no wildcard, credentials off - the API uses Bearer tokens, so cookies are not involved - every deployed frontend origin must be listed in CORS_ORIGINS.
+- D-029 The create_admin CLI moves to the start of Phase 2 - admins are first needed there - until then the only way to create one is a direct database update.

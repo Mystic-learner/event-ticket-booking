@@ -24,5 +24,8 @@ Live table: brief requirement | status | test (file::name). Updated every phase.
 | Same generic INVALID_CREDENTIALS for wrong email or wrong password | done | backend/tests/integration/test_login_api.py::test_wrong_password_and_unknown_email_get_the_same_401_response |
 | Unknown email costs a password verification (no timing leak) | done | backend/tests/integration/test_auth_timing.py::test_an_unknown_email_still_costs_one_password_verification |
 | Login payload bounds enforced | done | backend/tests/integration/test_login_api.py::test_login_rejects_incomplete_or_oversized_payloads |
-| GET /api/auth/me and role guard | todo (batch 1D) | |
+| GET /api/auth/me returns the current user | done | backend/tests/integration/test_me_api.py::test_me_returns_the_authenticated_user |
+| Protected routes reject missing, malformed, expired tokens and unknown users with 401 UNAUTHENTICATED | done | backend/tests/integration/test_me_api.py::test_me_rejects_an_expired_token |
+| Admin-only routes return 403 FORBIDDEN for regular users | done | backend/tests/integration/test_admin_guard.py::test_regular_user_is_forbidden_from_an_admin_only_route |
+| CORS origins come from configuration | done | backend/tests/integration/test_cors.py::test_preflight_from_a_configured_origin_is_allowed |
 | Password length 8-128 on registration | done | backend/tests/integration/test_register_api.py::test_register_rejects_invalid_fields |
