@@ -75,3 +75,7 @@ class EventRepository:
             self._session.rollback()
             raise DuplicateEventCodeError() from error
         return event
+
+    def reserve_seats(self, event: Event, tickets: int) -> bool:
+        """Take seats from an event; return False if there are not enough."""
+        raise NotImplementedError
