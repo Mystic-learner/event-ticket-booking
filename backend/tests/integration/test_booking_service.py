@@ -4,7 +4,7 @@ from decimal import Decimal
 import pytest
 from sqlalchemy.orm import Session
 
-from app.core.errors import EventNotFoundError
+from app.core.errors import EventAlreadyStartedError, EventNotFoundError
 from app.models import BookingStatus, Event
 from app.repositories.booking_repository import BookingRepository
 from app.repositories.event_repository import EventRepository
@@ -46,3 +46,14 @@ def test_booking_an_unknown_event_is_refused(db_session: Session):
 
     with pytest.raises(EventNotFoundError):
         build_service(db_session).book(user_id, 999, 1)
+
+
+@pytest.mark.parametrize("started_ago", [timedelta(0), timedelta(days=1)])
+def test_booking_a_started_event_is_refused(db_session: Session, started_ago: timedelta):
+    user_id = add_user(db_session)
+    event = add_event(db_session, starts_at=DEFAULT_START - started_ago, seats_available=10)
+
+    with pytest.raises(EventAlreadyStartedError):
+        build_service(db_session).book(user_id, event.id, 1)
+
+    assert event.seats_available == 10

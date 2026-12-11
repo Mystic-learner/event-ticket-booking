@@ -77,3 +77,11 @@ class SeatLimitExceededError(AppError):
     code = "SEAT_LIMIT_EXCEEDED"
     status_code = HTTPStatus.CONFLICT
     default_message = "Adding these seats would exceed the maximum seats per event"
+
+
+class EventAlreadyStartedError(AppError):
+    """The event has started, so it can no longer be booked."""
+
+    code = "EVENT_ALREADY_STARTED"
+    status_code = HTTPStatus.CONFLICT
+    default_message = "This event has already started"
