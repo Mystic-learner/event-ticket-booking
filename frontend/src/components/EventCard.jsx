@@ -6,6 +6,8 @@ import Icon from './Icon'
 
 const stepButton =
   'grid h-10 w-10 place-items-center text-lg font-bold text-fg transition hover:bg-surface disabled:cursor-not-allowed disabled:opacity-30'
+const glass =
+  'bg-white/75 text-stone-900 ring-1 ring-black/5 backdrop-blur-md dark:bg-black/35 dark:text-white dark:ring-white/20'
 
 export default function EventCard({ event, onBook, children }) {
   const inputId = useId()
@@ -33,33 +35,42 @@ export default function EventCard({ event, onBook, children }) {
   }
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-2xl dark:hover:shadow-amber-500/15">
       <div
         className={`relative aspect-[16/10] overflow-hidden bg-linear-to-br ${theme.banner} ${unavailable ? 'opacity-70 grayscale' : ''}`}
       >
         <div
-          className="absolute h-40 w-40 rounded-full bg-white/10"
+          className="absolute h-40 w-40 rounded-full bg-white/30 dark:bg-white/10"
           style={{ left: `${seed % 55}%`, top: `${-30 + (seed % 25)}%` }}
         />
         <div
-          className="absolute h-28 w-28 rounded-full bg-black/20"
+          className="absolute h-28 w-28 rounded-full bg-white/20 dark:bg-black/25"
           style={{ right: `${(seed * 3) % 45}%`, bottom: `${-10 + (seed % 20)}%` }}
         />
         <Icon
           name={iconFor(event.category)}
-          className="absolute -right-3 top-3 h-32 w-32 text-white/20 transition duration-300 group-hover:rotate-6 group-hover:scale-110"
+          className="absolute -right-3 top-3 h-32 w-32 text-white/50 transition duration-300 group-hover:rotate-6 group-hover:scale-110 dark:text-white/20"
         />
-        <div className="absolute left-3 top-3 rounded-xl bg-black/35 px-2.5 py-1.5 text-center text-white ring-1 ring-white/20 backdrop-blur-md">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-amber-300">
+        <div className={`absolute left-3 top-3 rounded-xl px-2.5 py-1.5 text-center ${glass}`}>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-orange-600 dark:text-amber-300">
             {date.toLocaleString('en-US', { month: 'short' })}
           </p>
           <p className="font-display text-xl font-bold leading-none">{date.getDate()}</p>
         </div>
-        <span className="absolute right-3 top-3 rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-semibold capitalize text-white ring-1 ring-white/20 backdrop-blur-md">
-          {event.category}
-        </span>
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent px-4 pb-3 pt-10">
-          <h2 className="font-display line-clamp-2 text-2xl font-bold leading-tight text-white">{event.name}</h2>
+        <div className="absolute right-3 top-3 flex flex-col items-end gap-1.5">
+          <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold capitalize ${glass}`}>
+            {event.category}
+          </span>
+          {badge && (
+            <span className="rounded-full bg-amber-400 px-2.5 py-1 text-[11px] font-bold text-amber-950 shadow">
+              {badge}
+            </span>
+          )}
+        </div>
+        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-white/90 via-white/50 to-transparent px-4 pb-3 pt-10 dark:from-black/80 dark:via-black/30">
+          <h2 className="font-display line-clamp-2 text-2xl font-bold leading-tight text-stone-900 dark:text-white">
+            {event.name}
+          </h2>
         </div>
       </div>
 
@@ -84,11 +95,6 @@ export default function EventCard({ event, onBook, children }) {
             <p className="text-sm font-medium text-muted">{event.seats_available} seats left</p>
           </div>
         </div>
-        {badge && (
-          <span className="inline-block rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-bold text-amber-600 dark:text-amber-300">
-            {badge}
-          </span>
-        )}
       </div>
 
       <div className="relative" aria-hidden="true">
