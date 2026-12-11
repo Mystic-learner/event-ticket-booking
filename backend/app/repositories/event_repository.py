@@ -96,3 +96,7 @@ class EventRepository:
             return False
         self._session.refresh(event)
         return True
+
+    def release_seats(self, event: Event, tickets: int) -> None:
+        """Give seats back to an event."""
+        raise NotImplementedError
