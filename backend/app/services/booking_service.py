@@ -1,7 +1,7 @@
 """Booking rules."""
 
 from app.core.clock import Clock
-from app.core.errors import EventAlreadyStartedError, EventNotFoundError
+from app.core.errors import EventAlreadyStartedError, EventNotFoundError, NotEnoughSeatsError
 from app.models.booking import Booking, BookingStatus
 from app.repositories.booking_repository import BookingRepository
 from app.repositories.event_repository import EventRepository
@@ -22,7 +22,8 @@ class BookingService:
             raise EventNotFoundError()
         if event.starts_at <= self._clock.now():
             raise EventAlreadyStartedError()
-        self._events.reserve_seats(event, tickets)
+        if not self._events.reserve_seats(event, tickets):
+            raise NotEnoughSeatsError()
         booking = Booking(
             user_id=user_id,
             event_id=event.id,
