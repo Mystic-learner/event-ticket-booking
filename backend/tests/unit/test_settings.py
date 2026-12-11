@@ -29,3 +29,17 @@ def test_defaults_describe_a_local_development_setup():
     assert settings.jwt_secret == DEFAULT_JWT_SECRET
     assert settings.access_token_expire_minutes == 60
     assert settings.cors_origins == ["http://localhost:5173"]
+
+
+def test_environment_variables_override_defaults_and_split_origins(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    monkeypatch.setenv("DATABASE_URL", "sqlite:///custom.db")
+    monkeypatch.setenv("ACCESS_TOKEN_EXPIRE_MINUTES", "15")
+    monkeypatch.setenv("CORS_ORIGINS", "https://a.test, https://b.test")
+
+    settings = load_settings()
+
+    assert settings.database_url == "sqlite:///custom.db"
+    assert settings.access_token_expire_minutes == 15
+    assert settings.cors_origins == ["https://a.test", "https://b.test"]
