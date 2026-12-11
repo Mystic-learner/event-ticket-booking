@@ -22,3 +22,14 @@ def test_login_returns_a_bearer_token_for_the_user(
     lifetime = timedelta(minutes=settings.access_token_expire_minutes)
     verifier = TokenService(settings.jwt_secret, lifetime, clock)
     assert verifier.decode(body["access_token"]).user_id == registered["id"]
+
+
+def test_wrong_password_and_unknown_email_get_the_same_401_response(client: TestClient):
+    register(client)
+
+    wrong_password = login(client, password="wrong-password-1")
+    unknown_email = login(client, email="nobody@example.com")
+
+    assert wrong_password.status_code == unknown_email.status_code == 401
+    assert wrong_password.json() == unknown_email.json()
+    assert wrong_password.json()["error"]["code"] == "INVALID_CREDENTIALS"
