@@ -43,3 +43,7 @@ class EventService:
     def create(self, details: EventDetails, seats_available: int) -> Event:
         """Create an event with the given opening seat count."""
         return self._events.add(Event(**_normalise(details), seats_available=seats_available))
+
+    def list_upcoming(self) -> list[Event]:
+        """Return the events that have not started yet, soonest first."""
+        return self._events.list_upcoming(self._clock.now())

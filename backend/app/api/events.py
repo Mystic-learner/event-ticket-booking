@@ -4,7 +4,7 @@ from http import HTTPStatus
 
 from fastapi import APIRouter
 
-from app.api.deps import AdminDep, EventServiceDep, SessionDep
+from app.api.deps import AdminDep, CurrentUserDep, EventServiceDep, SessionDep
 from app.models.event import Event
 from app.schemas.events import CreateEventRequest, EventResponse
 from app.services.event_service import EventDetails
@@ -22,3 +22,9 @@ def create_event(
     event = service.create(EventDetails(**fields), seats_available)
     session.commit()
     return event
+
+
+@router.get("", response_model=list[EventResponse])
+def list_events(_: CurrentUserDep, service: EventServiceDep) -> list[Event]:
+    """List upcoming events, soonest first."""
+    return service.list_upcoming()
