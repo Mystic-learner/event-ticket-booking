@@ -1,5 +1,6 @@
 """Account registration and authentication rules."""
 
+from app.core.errors import InvalidCredentialsError
 from app.core.security import PasswordHasher
 from app.models.user import Role, User
 from app.repositories.user_repository import UserRepository
@@ -24,4 +25,7 @@ class AuthService:
 
     def authenticate(self, email: str, password: str) -> User:
         """Return the user whose credentials match or raise InvalidCredentialsError."""
-        raise NotImplementedError
+        user = self._users.get_by_email(email.strip().lower())
+        if user is None:
+            raise InvalidCredentialsError()
+        return user
