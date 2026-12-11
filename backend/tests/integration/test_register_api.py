@@ -10,3 +10,12 @@ def test_register_creates_a_user_and_never_returns_the_password(client: TestClie
     body = response.json()
     assert isinstance(body.pop("id"), int)
     assert body == {"name": "Asha Rao", "email": "asha@example.com", "role": "user"}
+
+
+def test_register_rejects_a_role_and_creates_no_account(client: TestClient):
+    rejected = register(client, role="admin")
+
+    assert rejected.status_code == 422
+    assert rejected.json()["error"]["code"] == "VALIDATION_ERROR"
+    assert "role" in rejected.json()["error"]["message"]
+    assert register(client).status_code == 201
