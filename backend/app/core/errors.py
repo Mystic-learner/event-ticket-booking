@@ -101,3 +101,11 @@ class EventHasBookingsError(AppError):
     code = "EVENT_HAS_BOOKINGS"
     status_code = HTTPStatus.CONFLICT
     default_message = "This event has bookings and cannot be deleted"
+
+
+class BookingNotFoundError(AppError):
+    """No booking exists with the requested id."""
+
+    code = "BOOKING_NOT_FOUND"
+    status_code = HTTPStatus.NOT_FOUND
+    default_message = "Booking not found"
