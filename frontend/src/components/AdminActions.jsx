@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { dangerButton, inputClass, secondaryButton } from '../ui'
 
 export default function AdminActions({ onEdit, onDelete, onAddSeats }) {
   const [seats, setSeats] = useState('')
@@ -9,9 +10,10 @@ export default function AdminActions({ onEdit, onDelete, onAddSeats }) {
   }
 
   return (
-    <div className="space-y-2 border-t border-slate-200 pt-2">
+    <div className="space-y-3 border-t border-slate-200 pt-4">
+      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Admin</p>
       <form onSubmit={submit} className="flex items-end gap-2">
-        <label className="text-sm">
+        <label className="text-sm font-medium text-slate-700">
           Seats to add
           <input
             type="number"
@@ -19,16 +21,16 @@ export default function AdminActions({ onEdit, onDelete, onAddSeats }) {
             required
             value={seats}
             onChange={(event) => setSeats(event.target.value)}
-            className="mt-1 block w-24 rounded-md border border-slate-300 p-2"
+            className={`${inputClass} w-24`}
           />
         </label>
-        <button className="rounded-md border border-indigo-600 px-3 py-2 text-indigo-700">Add seats</button>
+        <button className={secondaryButton}>Add seats</button>
       </form>
       <div className="flex gap-2">
-        <button onClick={onEdit} className="rounded-md border border-slate-300 px-3 py-1">
+        <button onClick={onEdit} className={secondaryButton}>
           Edit
         </button>
-        <button onClick={onDelete} className="rounded-md border border-red-600 px-3 py-1 text-red-700">
+        <button onClick={onDelete} className={dangerButton}>
           Delete
         </button>
       </div>

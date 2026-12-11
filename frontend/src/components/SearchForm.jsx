@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { inputClass, labelClass, primaryButton, secondaryButton } from '../ui'
 
 const FIELDS = [
   ['name', 'Search name', 'text'],
@@ -35,9 +36,13 @@ export default function SearchForm({ onSearch }) {
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-3 rounded-xl bg-white p-4 shadow sm:grid-cols-2 lg:grid-cols-4">
+    <form
+      onSubmit={submit}
+      aria-label="Search events"
+      className="grid gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:grid-cols-2 lg:grid-cols-4"
+    >
       {FIELDS.map(([name, label, type]) => (
-        <label key={name} className="text-sm font-medium text-slate-700">
+        <label key={name} className={labelClass}>
           {label}
           <input
             type={type}
@@ -45,13 +50,13 @@ export default function SearchForm({ onSearch }) {
             step={type === 'number' ? '0.01' : undefined}
             value={values[name] ?? ''}
             onChange={(event) => setValues({ ...values, [name]: event.target.value })}
-            className="mt-1 w-full rounded-md border border-slate-300 p-2"
+            className={inputClass}
           />
         </label>
       ))}
       <div className="flex items-end gap-2">
-        <button className="rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white">Search</button>
-        <button type="button" onClick={clear} className="rounded-md border border-slate-300 px-4 py-2">
+        <button className={primaryButton}>Search</button>
+        <button type="button" onClick={clear} className={secondaryButton}>
           Clear
         </button>
       </div>

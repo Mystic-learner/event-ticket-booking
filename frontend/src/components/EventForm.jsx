@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { inputClass, labelClass, primaryButton, secondaryButton } from '../ui'
 
 const FIELDS = [
   ['code', 'Code', 'text'],
@@ -37,10 +38,10 @@ export default function EventForm({ event, onSave, onClose }) {
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-3 rounded-xl bg-white p-4 shadow sm:grid-cols-2">
+    <form onSubmit={submit} className="grid gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:grid-cols-2">
       <h2 className="text-lg font-bold sm:col-span-2">{event ? 'Edit event' : 'New event'}</h2>
       {fields.map(([name, label, type]) => (
-        <label key={name} className="text-sm font-medium text-slate-700">
+        <label key={name} className={labelClass}>
           {label}
           <input
             type={type}
@@ -49,13 +50,13 @@ export default function EventForm({ event, onSave, onClose }) {
             step={name === 'price' ? '0.01' : undefined}
             value={values[name] ?? ''}
             onChange={(changed) => setValues({ ...values, [name]: changed.target.value })}
-            className="mt-1 w-full rounded-md border border-slate-300 p-2"
+            className={inputClass}
           />
         </label>
       ))}
       <div className="flex gap-2 sm:col-span-2">
-        <button className="rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white">Save event</button>
-        <button type="button" onClick={onClose} className="rounded-md border border-slate-300 px-4 py-2">
+        <button className={primaryButton}>Save event</button>
+        <button type="button" onClick={onClose} className={secondaryButton}>
           Close
         </button>
       </div>
