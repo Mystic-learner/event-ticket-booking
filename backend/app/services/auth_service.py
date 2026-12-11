@@ -26,6 +26,9 @@ class AuthService:
     def authenticate(self, email: str, password: str) -> User:
         """Return the user whose credentials match or raise InvalidCredentialsError."""
         user = self._users.get_by_email(email.strip().lower())
-        if user is None or not self._hasher.verify(password, user.password_hash):
+        if user is None:
+            self._hasher.verify_against_decoy(password)
+            raise InvalidCredentialsError()
+        if not self._hasher.verify(password, user.password_hash):
             raise InvalidCredentialsError()
         return user
