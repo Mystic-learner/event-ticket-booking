@@ -1,6 +1,6 @@
 """Injectable time source so business rules never call the system clock directly."""
 
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Protocol
 
 
@@ -15,4 +15,4 @@ class SystemClock:
 
     def now(self) -> datetime:
         """Return the current time in UTC."""
-        raise NotImplementedError
+        return datetime.now(UTC)
