@@ -19,12 +19,11 @@ class EventRepository:
     def add(self, event: Event) -> Event:
         """Persist a new event; raise DuplicateEventCodeError if the code is taken."""
         self._session.add(event)
-        try:
-            self._session.flush()
-        except IntegrityError as error:
-            self._session.rollback()
-            raise DuplicateEventCodeError() from error
-        return event
+        return self._flush(event)
+
+    def save(self, event: Event) -> Event:
+        """Flush changes to an existing event; raise DuplicateEventCodeError on a clash."""
+        return self._flush(event)
 
     def get_by_id(self, event_id: int) -> Event | None:
         """Find an event by primary key."""
@@ -39,7 +38,11 @@ class EventRepository:
         statement = select(Event).where(Event.starts_at > now).order_by(Event.starts_at, Event.id)
         return list(self._session.scalars(statement))
 
-    def save(self, event: Event) -> Event:
-        """Flush changes made to an existing event."""
-        self._session.flush()
+    def _flush(self, event: Event) -> Event:
+        """Write pending changes, translating a unique-code violation to a domain error."""
+        try:
+            self._session.flush()
+        except IntegrityError as error:
+            self._session.rollback()
+            raise DuplicateEventCodeError() from error
         return event
