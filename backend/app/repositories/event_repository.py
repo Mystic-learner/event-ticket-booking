@@ -77,5 +77,18 @@ class EventRepository:
         return event
 
     def reserve_seats(self, event: Event, tickets: int) -> bool:
-        """Take seats from an event; return False if there are not enough."""
-        raise NotImplementedError
+        """Take seats with one UPDATE; return False if there are not enough.
+
+        The check and the subtraction happen in the same statement, so concurrent
+        bookings cannot oversell.
+        """
+        statement = (
+            update(Event)
+            .where(Event.id == event.id, Event.seats_available >= tickets)
+            .values(seats_available=Event.seats_available - tickets)
+            .execution_options(synchronize_session=False)
+        )
+        if self._session.execute(statement).rowcount == 0:
+            return False
+        self._session.refresh(event)
+        return True
