@@ -1,7 +1,7 @@
 """Password hashing."""
 
 from argon2 import PasswordHasher as Argon2Hasher
-from argon2.exceptions import VerifyMismatchError
+from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
 
 
 class PasswordHasher:
@@ -15,8 +15,8 @@ class PasswordHasher:
         return self._argon2.hash(password)
 
     def verify(self, password: str, hashed: str) -> bool:
-        """Return True when the password matches the hash."""
+        """Return True when the password matches the hash; never raise on bad hashes."""
         try:
             return self._argon2.verify(hashed, password)
-        except VerifyMismatchError:
+        except (VerifyMismatchError, VerificationError, InvalidHashError):
             return False
