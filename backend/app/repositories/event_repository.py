@@ -1,8 +1,10 @@
 """Persistence of events."""
 
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.core.errors import DuplicateEventCodeError
 from app.models.event import Event
 
 
@@ -13,9 +15,13 @@ class EventRepository:
         self._session = session
 
     def add(self, event: Event) -> Event:
-        """Persist a new event and return it with its generated id."""
+        """Persist a new event; raise DuplicateEventCodeError if the code is taken."""
         self._session.add(event)
-        self._session.flush()
+        try:
+            self._session.flush()
+        except IntegrityError as error:
+            self._session.rollback()
+            raise DuplicateEventCodeError() from error
         return event
 
     def get_by_id(self, event_id: int) -> Event | None:
