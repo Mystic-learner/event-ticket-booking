@@ -2,31 +2,12 @@ import { useState } from 'react'
 import { labelClass, primaryButton } from '../ui'
 import Icon from './Icon'
 
-const PERKS = [
-  'Search by name, venue, date or price',
-  'Instant booking confirmation',
-  'Cancel any time before the event starts',
-]
-
 const STEPS = ['Pick an event', 'Choose your tickets', 'Confirm and you are in']
 
 const authInput =
   'mt-1.5 block w-full rounded-control border border-line bg-surface-2 px-4 py-3 text-base text-fg placeholder:text-muted transition hover:border-muted/60 focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/30 motion-reduce:transition-none'
 
 const dotGrid = { backgroundImage: 'radial-gradient(var(--line) 1.2px, transparent 1.2px)', backgroundSize: '22px 22px' }
-
-function Waves() {
-  return (
-    <svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 w-full">
-      <g fill="none" stroke="white" strokeOpacity="0.1" strokeWidth="2">
-        {[0, 1, 2, 3, 4, 5].map((row) => {
-          const y = 40 + row * 28
-          return <path key={row} d={`M-20 ${y} Q 50 ${y - 18} 100 ${y} T 220 ${y} T 340 ${y} T 460 ${y}`} />
-        })}
-      </g>
-    </svg>
-  )
-}
 
 export default function AuthForm({ title, fields, submitLabel, onSubmit, children }) {
   const [values, setValues] = useState({})
@@ -50,7 +31,6 @@ export default function AuthForm({ title, fields, submitLabel, onSubmit, childre
       <aside className="relative hidden items-center justify-center overflow-hidden bg-[#0b0b0f] p-12 text-white lg:flex xl:p-20">
         <div className="pointer-events-none absolute -left-32 -top-32 h-[32rem] w-[32rem] rounded-full bg-amber-500/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-40 -right-24 h-[30rem] w-[30rem] rounded-full bg-rose-600/20 blur-3xl" />
-        <Waves />
         <div className="relative w-full max-w-lg space-y-10 2xl:max-w-xl">
           <div className="flex items-center gap-3">
             <span className="grid h-11 w-11 place-items-center rounded-2xl bg-amber-400 text-amber-950">
@@ -73,17 +53,6 @@ export default function AuthForm({ title, fields, submitLabel, onSubmit, childre
               </li>
             ))}
           </ol>
-
-          <ul className="space-y-2.5 border-t border-white/10 pt-6 text-base text-white/80">
-            {PERKS.map((perk) => (
-              <li key={perk} className="flex items-center gap-3">
-                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-amber-400/20 text-amber-300">
-                  <Icon name="check" className="h-3.5 w-3.5" />
-                </span>
-                {perk}
-              </li>
-            ))}
-          </ul>
         </div>
       </aside>
 
