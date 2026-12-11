@@ -1,14 +1,41 @@
 """FastAPI application factory."""
 
+from datetime import timedelta
+
 from fastapi import FastAPI
+from sqlalchemy.engine import Engine
+from sqlalchemy.orm import sessionmaker
 
 from app.api.errors import register_exception_handlers
 from app.api.health import router as health_router
+from app.core.clock import Clock, SystemClock
+from app.core.database import make_engine
+from app.core.security import PasswordHasher
+from app.core.settings import Settings
+from app.core.tokens import TokenService
 
 
-def create_app() -> FastAPI:
-    """Build the FastAPI application."""
+def create_app(
+    settings: Settings | None = None,
+    engine: Engine | None = None,
+    clock: Clock | None = None,
+) -> FastAPI:
+    """Build the application; collaborators can be injected so tests control them."""
+    settings = settings if settings is not None else Settings()
+    clock = clock if clock is not None else SystemClock()
     app = FastAPI(title="Event Ticket Booking")
+    app.state.settings = settings
+    app.state.clock = clock
+    app.state.session_factory = sessionmaker(
+        engine if engine is not None else make_engine(settings.database_url),
+        expire_on_commit=False,
+    )
+    app.state.password_hasher = PasswordHasher()
+    app.state.token_service = TokenService(
+        secret=settings.jwt_secret,
+        ttl=timedelta(minutes=settings.access_token_expire_minutes),
+        clock=clock,
+    )
     register_exception_handlers(app)
     app.include_router(health_router)
     return app

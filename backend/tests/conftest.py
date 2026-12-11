@@ -32,9 +32,14 @@ def engine() -> Iterator[Engine]:
 
 
 @pytest.fixture
-def db_session(engine: Engine) -> Iterator[Session]:
-    """A session on a freshly created schema."""
+def fresh_schema(engine: Engine) -> None:
+    """Drop and recreate every table so each test starts from an empty schema."""
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
+
+
+@pytest.fixture
+def db_session(engine: Engine, fresh_schema: None) -> Iterator[Session]:
+    """A session on a freshly created schema."""
     with Session(engine) as session:
         yield session
