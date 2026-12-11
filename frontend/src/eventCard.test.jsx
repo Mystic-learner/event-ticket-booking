@@ -63,3 +63,15 @@ test('shows how soon the event starts, with the full date on hover', () => {
   const label = screen.getByText('In 14 days')
   expect(label.closest('time')).toHaveAttribute('title', expect.stringContaining(String(new Date(soon).getFullYear())))
 })
+
+test('lowers the ticket count when fewer seats are left after a refresh', () => {
+  const { rerender } = render(<EventCard event={{ ...EVENT, seats_available: 8 }} onBook={() => {}} />)
+  const more = screen.getByRole('button', { name: 'More tickets' })
+
+  for (let i = 0; i < 7; i += 1) fireEvent.click(more)
+  expect(screen.getByLabelText('Tickets')).toHaveValue(8)
+
+  rerender(<EventCard event={{ ...EVENT, seats_available: 3 }} onBook={() => {}} />)
+
+  expect(screen.getByLabelText('Tickets')).toHaveValue(3)
+})
