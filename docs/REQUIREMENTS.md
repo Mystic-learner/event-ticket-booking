@@ -22,11 +22,16 @@ Source of truth: the Incubyte "TDD Kata: Event Ticket Booking System" brief. Upd
 | Uniform error body | done | backend/tests/integration/test_error_format.py::test_domain_error_is_rendered_with_the_uniform_error_body |
 | CORS origins from configuration | done | backend/tests/integration/test_cors.py::test_preflight_from_a_configured_origin_is_allowed |
 | **Events (all protected)** | | |
-| POST /api/events (admin) with id, event code, name, venue, category, date and time, price, seats available | todo (2B) | |
-| Unique event code on add and update, clear error | todo (2B) | |
-| GET /api/events lists upcoming events | todo (2B) | |
-| PUT /api/events/:id (admin) | todo (2B) | |
-| DELETE /api/events/:id (admin) | todo (2B) | |
+| POST /api/events (admin) with id, event code, name, venue, category, date and time, price, seats available | done | backend/tests/integration/test_events_create_api.py::test_admin_creates_an_event |
+| Event fields validated (types, lengths, price, seats, timezone-aware date) | done | backend/tests/integration/test_events_create_api.py::test_create_rejects_invalid_fields |
+| Event write routes are admin only (401 anonymous, 403 user) | done | backend/tests/integration/test_events_guards_api.py::test_admin_routes_answer_403_for_regular_users |
+| Unique event code on add, clear error (409 DUPLICATE_EVENT_CODE) | done | backend/tests/integration/test_events_create_rules_api.py::test_a_duplicate_code_in_any_case_is_rejected_with_409 |
+| Unique event code on update, clear error | done | backend/tests/integration/test_events_update_api.py::test_update_rejects_a_code_used_by_another_event |
+| GET /api/events lists upcoming events, soonest first, for signed-in users | done | backend/tests/integration/test_events_list_api.py::test_list_returns_upcoming_events_soonest_first |
+| PUT /api/events/:id (admin) updates details, never seats | done | backend/tests/integration/test_events_update_api.py::test_admin_updates_the_details_of_an_event |
+| Unknown event answers 404 EVENT_NOT_FOUND | done | backend/tests/integration/test_events_update_api.py::test_update_of_an_unknown_event_answers_404 |
+| DELETE /api/events/:id (admin) | done | backend/tests/integration/test_events_delete_api.py::test_admin_deletes_an_event |
+| DELETE refused with 409 when the event has bookings | todo (3) | |
 | GET /api/events/search by name, venue, category, date range, price range | todo (3) | |
 | POST /api/events/:id/add-seats (admin) | todo (3) | |
 | **Bookings (all protected)** | | |

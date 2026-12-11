@@ -39,3 +39,11 @@ One line each: decision - why - trade-off.
 - D-035 Prices are Numeric(10,2) in the database and JSON numbers in responses; each booking stores the unit price and total at booking time - later price edits never change old bookings.
 - D-036 Search covers upcoming events only, like the list - one consistent definition of an event that can be acted on - past events are not discoverable.
 - D-037 Admin accounts are created by a command line tool (python -m app.cli.create_admin) - the brief requires admin-only routes but names no way to create admins, and registration must not grant privileges - needs shell access to the server.
+- D-038 Admins may create events that start in the past - the brief has no rule against it and the no-booking-of-past-events rule needs such events to exist for testing - they never appear in lists.
+- D-039 A UtcDateTime column type stores and returns timezone-aware UTC on SQLite and PostgreSQL and refuses naive values - the upcoming and cancellation rules compare against an aware clock - one custom type to maintain.
+- D-040 Unknown routes and wrong methods use the uniform error body (NOT_FOUND, METHOD_NOT_ALLOWED) - clients parse one error shape for everything - none.
+- D-041 Category is free text, trimmed, stored lowercase, 1-50 characters - the brief lists examples ("e.g.") but not a closed set - typos create new categories.
+- D-042 PUT /api/events/:id replaces the six detail fields and rejects a seat count with 422 - one place owns the seat invariant - an admin cannot directly correct a miscount.
+- D-043 An event starting exactly now counts as started (upcoming means starts_at > now) - there is no ambiguous instant at which it is both bookable and started - none.
+- D-044 Two third-party warnings (Starlette TestClient httpx notice, SQLite Decimal notice) are filtered by message in pytest config - cleaner test output - hides them if they ever matter, so the patterns are narrow.
+- D-045 Event code uniqueness is enforced by the database constraint and translated in one repository method used by add and save - concurrent writes cannot slip past an existence check - none.
