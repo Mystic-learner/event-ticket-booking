@@ -1,0 +1,24 @@
+"""Event endpoints."""
+
+from http import HTTPStatus
+
+from fastapi import APIRouter
+
+from app.api.deps import AdminDep, EventServiceDep, SessionDep
+from app.models.event import Event
+from app.schemas.events import CreateEventRequest, EventResponse
+from app.services.event_service import EventDetails
+
+router = APIRouter(prefix="/api/events", tags=["events"])
+
+
+@router.post("", status_code=HTTPStatus.CREATED, response_model=EventResponse)
+def create_event(
+    payload: CreateEventRequest, _: AdminDep, service: EventServiceDep, session: SessionDep
+) -> Event:
+    """Add a new event (admin only)."""
+    fields = payload.model_dump()
+    seats_available = fields.pop("seats_available")
+    event = service.create(EventDetails(**fields), seats_available)
+    session.commit()
+    return event

@@ -10,8 +10,10 @@ from sqlalchemy.orm import Session
 from app.core.errors import ForbiddenError, UnauthenticatedError
 from app.core.tokens import TokenService
 from app.models.user import Role, User
+from app.repositories.event_repository import EventRepository
 from app.repositories.user_repository import UserRepository
 from app.services.auth_service import AuthService
+from app.services.event_service import EventService
 
 
 def get_session(request: Request) -> Iterator[Session]:
@@ -64,3 +66,11 @@ def require_admin(user: CurrentUserDep) -> User:
 
 
 AdminDep = Annotated[User, Depends(require_admin)]
+
+
+def get_event_service(request: Request, session: SessionDep) -> EventService:
+    """Build the event service on the request's session and the application clock."""
+    return EventService(EventRepository(session), request.app.state.clock)
+
+
+EventServiceDep = Annotated[EventService, Depends(get_event_service)]
