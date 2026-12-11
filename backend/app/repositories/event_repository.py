@@ -1,5 +1,7 @@
 """Persistence of events."""
 
+from datetime import datetime
+
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -31,3 +33,7 @@ class EventRepository:
     def get_by_code(self, code: str) -> Event | None:
         """Find an event by its (uppercase) event code."""
         return self._session.scalars(select(Event).where(Event.code == code)).first()
+
+    def list_upcoming(self, now: datetime) -> list[Event]:
+        """Return events that start after now, soonest first."""
+        raise NotImplementedError
