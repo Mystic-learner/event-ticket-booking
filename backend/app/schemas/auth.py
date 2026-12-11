@@ -4,7 +4,9 @@ from pydantic import BaseModel, ConfigDict
 
 
 class RegisterRequest(BaseModel):
-    """Payload for creating an account."""
+    """Payload for creating an account; unknown fields such as a role are rejected."""
+
+    model_config = ConfigDict(extra="forbid")
 
     name: str
     email: str
