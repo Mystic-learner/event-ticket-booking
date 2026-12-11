@@ -7,7 +7,7 @@ import Icon from './Icon'
 const stepButton =
   'grid h-10 w-10 place-items-center text-lg font-bold text-fg transition hover:bg-surface disabled:cursor-not-allowed disabled:opacity-30'
 const glass =
-  'bg-white/75 text-stone-900 ring-1 ring-black/5 backdrop-blur-md dark:bg-black/35 dark:text-white dark:ring-white/20'
+  'bg-white/90 text-slate-900 shadow-sm backdrop-blur-md dark:bg-black/35 dark:text-white dark:shadow-none dark:ring-1 dark:ring-white/20'
 
 export default function EventCard({ event, onBook, children }) {
   const inputId = useId()
@@ -40,19 +40,19 @@ export default function EventCard({ event, onBook, children }) {
         className={`relative aspect-[16/10] overflow-hidden bg-linear-to-br ${theme.banner} ${unavailable ? 'opacity-70 grayscale' : ''}`}
       >
         <div
-          className="absolute h-40 w-40 rounded-full bg-white/30 dark:bg-white/10"
+          className="absolute h-40 w-40 rounded-full bg-white/15 dark:bg-white/10"
           style={{ left: `${seed % 55}%`, top: `${-30 + (seed % 25)}%` }}
         />
         <div
-          className="absolute h-28 w-28 rounded-full bg-white/20 dark:bg-black/25"
+          className="absolute h-28 w-28 rounded-full bg-black/15 dark:bg-black/25"
           style={{ right: `${(seed * 3) % 45}%`, bottom: `${-10 + (seed % 20)}%` }}
         />
         <Icon
           name={iconFor(event.category)}
-          className="absolute -right-3 top-3 h-32 w-32 text-white/50 transition duration-300 group-hover:rotate-6 group-hover:scale-110 dark:text-white/20"
+          className="absolute -right-3 top-3 h-32 w-32 text-white/25 transition duration-300 group-hover:rotate-6 group-hover:scale-110 dark:text-white/20"
         />
         <div className={`absolute left-3 top-3 rounded-xl px-2.5 py-1.5 text-center ${glass}`}>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-orange-600 dark:text-amber-300">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-accent">
             {date.toLocaleString('en-US', { month: 'short' })}
           </p>
           <p className="font-display text-xl font-bold leading-none">{date.getDate()}</p>
@@ -67,8 +67,8 @@ export default function EventCard({ event, onBook, children }) {
             </span>
           )}
         </div>
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-white/90 via-white/50 to-transparent px-4 pb-3 pt-10 dark:from-black/80 dark:via-black/30">
-          <h2 className="font-display line-clamp-2 text-2xl font-bold leading-tight text-stone-900 dark:text-white">
+        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 via-black/30 to-transparent px-4 pb-3 pt-10 dark:from-black/80">
+          <h2 className="font-display line-clamp-2 text-2xl font-bold leading-tight text-white">
             {event.name}
           </h2>
         </div>

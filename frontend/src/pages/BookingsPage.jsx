@@ -9,7 +9,7 @@ const STATUS_STYLE = {
   cancelled: 'bg-slate-500/20 text-muted',
 }
 const STUB_STYLE = {
-  confirmed: 'bg-linear-to-b from-amber-500 to-orange-600 text-white',
+  confirmed: 'bg-linear-to-b from-teal-600 to-teal-800 text-white dark:from-amber-500 dark:to-orange-600',
   cancelled: 'bg-surface-2 text-muted',
 }
 
