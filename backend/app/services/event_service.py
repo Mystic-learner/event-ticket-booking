@@ -21,6 +21,18 @@ class EventDetails:
     price: Decimal
 
 
+def _normalise(details: EventDetails) -> dict[str, object]:
+    """Return the event column values in their canonical stored form."""
+    return {
+        "code": details.code.strip().upper(),
+        "name": details.name.strip(),
+        "venue": details.venue.strip(),
+        "category": details.category.strip().lower(),
+        "starts_at": details.starts_at,
+        "price": details.price,
+    }
+
+
 class EventService:
     """Business rules for events, free of any web framework."""
 
@@ -30,4 +42,4 @@ class EventService:
 
     def create(self, details: EventDetails, seats_available: int) -> Event:
         """Create an event with the given opening seat count."""
-        raise NotImplementedError
+        return self._events.add(Event(**_normalise(details), seats_available=seats_available))
