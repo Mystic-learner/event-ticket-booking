@@ -41,12 +41,15 @@ class TokenService:
 
     def decode(self, token: str) -> TokenClaims:
         """Return the claims of a valid token or raise UnauthenticatedError."""
-        payload = jwt.decode(
-            token,
-            self._secret,
-            algorithms=[ALGORITHM],
-            options={"verify_exp": False, "verify_iat": False, "require": REQUIRED_CLAIMS},
-        )
+        try:
+            payload = jwt.decode(
+                token,
+                self._secret,
+                algorithms=[ALGORITHM],
+                options={"verify_exp": False, "verify_iat": False, "require": REQUIRED_CLAIMS},
+            )
+        except jwt.PyJWTError as error:
+            raise UnauthenticatedError("Invalid token") from error
         claims = TokenClaims(
             user_id=int(payload["sub"]),
             issued_at=datetime.fromtimestamp(payload["iat"], UTC),
