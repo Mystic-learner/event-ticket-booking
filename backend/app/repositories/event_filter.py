@@ -35,4 +35,6 @@ def apply_filters(statement: Select[tuple[Event]], filters: EventFilter) -> Sele
         statement = statement.where(_contains(Event.name, filters.name))
     if filters.venue is not None:
         statement = statement.where(_contains(Event.venue, filters.venue))
+    if filters.category is not None:
+        statement = statement.where(Event.category == filters.category)
     return statement
