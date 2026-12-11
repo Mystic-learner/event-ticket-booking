@@ -6,7 +6,7 @@ function stage { git -C $global:Root add -A }
 function cmt($s, $b) { $f = Join-Path $env:TEMP 'commitmsg.txt'; [IO.File]::WriteAllText($f, "$s`n`n$b`n`n`nCo-authored-by: Claude <noreply@anthropic.com>`n"); git -C $global:Root commit -F $f --cleanup=verbatim }
 function lint {
   Push-Location "$global:Root/backend"
-  try { black -q .; ok; ruff check .; ok } finally { Pop-Location }
+  try { black -q .; ok; ruff check --fix -q .; ok } finally { Pop-Location }
 }
 # Commits a RED step only if the target tests fail for a behavioural reason.
 function red($target, $s, $b) {
