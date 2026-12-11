@@ -45,3 +45,11 @@ class ForbiddenError(AppError):
     code = "FORBIDDEN"
     status_code = HTTPStatus.FORBIDDEN
     default_message = "You do not have permission to perform this action"
+
+
+class DuplicateEventCodeError(AppError):
+    """Another event already uses this event code."""
+
+    code = "DUPLICATE_EVENT_CODE"
+    status_code = HTTPStatus.CONFLICT
+    default_message = "An event with this code already exists"

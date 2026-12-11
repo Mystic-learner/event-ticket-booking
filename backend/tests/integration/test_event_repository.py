@@ -1,7 +1,9 @@
 from decimal import Decimal
 
+import pytest
 from sqlalchemy.orm import Session
 
+from app.core.errors import DuplicateEventCodeError
 from app.repositories.event_repository import EventRepository
 from tests.support.events import STARTS_AT, build_event
 
@@ -27,3 +29,14 @@ def test_unknown_id_and_code_are_not_found(db_session: Session):
 
     assert repository.get_by_id(999) is None
     assert repository.get_by_code("NOPE") is None
+
+
+def test_a_second_event_with_the_same_code_is_rejected(db_session: Session):
+    repository = EventRepository(db_session)
+    repository.add(build_event())
+    db_session.commit()
+
+    with pytest.raises(DuplicateEventCodeError):
+        repository.add(build_event(name="Another night"))
+
+    assert repository.get_by_code("EVT-1") is not None
