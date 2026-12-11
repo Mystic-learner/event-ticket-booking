@@ -32,8 +32,14 @@ Source of truth: the Incubyte "TDD Kata: Event Ticket Booking System" brief. Upd
 | Unknown event answers 404 EVENT_NOT_FOUND | done | backend/tests/integration/test_events_update_api.py::test_update_of_an_unknown_event_answers_404 |
 | DELETE /api/events/:id (admin) | done | backend/tests/integration/test_events_delete_api.py::test_admin_deletes_an_event |
 | DELETE refused with 409 when the event has bookings | todo (3) | |
-| GET /api/events/search by name, venue, category, date range, price range | todo (3) | |
-| POST /api/events/:id/add-seats (admin) | todo (3) | |
+| GET /api/events/search by name, venue, category, date range, price range (upcoming only, signed-in users) | done | backend/tests/integration/test_events_search_api.py::test_search_filters_upcoming_events_over_http |
+| Search rejects malformed or contradictory parameters (422) | done | backend/tests/integration/test_events_search_validation_api.py::test_search_rejects_invalid_parameters |
+| Search treats LIKE wildcards literally | done | backend/tests/integration/test_event_search_repository.py::test_percent_and_underscore_in_a_search_term_are_matched_literally |
+| POST /api/events/:id/add-seats (admin), body {"seats": n}, seats increase | done | backend/tests/integration/test_events_add_seats_api.py::test_admin_adds_seats_and_the_new_total_accumulates |
+| Seat count to add must be a whole number >= 1; seats unchanged on failure | done | backend/tests/integration/test_events_add_seats_api.py::test_add_seats_rejects_invalid_counts_and_changes_nothing |
+| Adding seats to an unknown event answers 404 | done | backend/tests/integration/test_events_add_seats_api.py::test_add_seats_to_an_unknown_event_answers_404 |
+| Per-event seat limit (1,000,000) on create and add-seats | done | backend/tests/integration/test_events_add_seats_api.py::test_add_seats_refuses_to_exceed_the_per_event_limit |
+| add-seats is admin only (401 anonymous, 403 user) | done | backend/tests/integration/test_events_add_seats_guards_api.py::test_add_seats_answers_403_for_regular_users |
 | **Bookings (all protected)** | | |
 | POST /api/events/:id/book with {"tickets": n}; seats decrease | todo (3) | |
 | Tickets must be a whole number >= 1 and <= seats available; seats unchanged on failure | todo (3) | |
