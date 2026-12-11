@@ -8,3 +8,6 @@ One line each: decision - why - trade-off.
 - D-004 Requirements files pinned from `pip freeze` (transitive deps included) - reproducible installs - longer files.
 - D-005 Each dependency is added in the phase that first uses it - keeps the dependency list honest - more small installs.
 - D-006 pydantic-settings for env config - typed, validated settings - one extra dependency.
+- D-007 Dev helpers live in scripts/dev-helpers.ps1 (cmt avoids the built-in gc alias; wf writes LF files with a final newline) - repeatable commits from PowerShell - Windows-specific.
+- D-008 Compose uses dev-only default credentials overridable through .env - one-command local database - defaults must never be used in production.
+- D-009 The red clock commit had files without a final newline; fixed by a follow-up style commit, not an amend - history is never rewritten - one extra commit.
