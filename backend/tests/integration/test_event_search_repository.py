@@ -1,4 +1,5 @@
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 
 from sqlalchemy.orm import Session
 
@@ -47,3 +48,13 @@ def test_category_matches_exactly(db_session: Session):
     repository.add(build_event(code="C", category="concerto", starts_at=LATER))
 
     assert search(db_session, category="concert") == ["A"]
+
+
+def test_price_range_is_inclusive_at_both_ends(db_session: Session):
+    repository = EventRepository(db_session)
+    for code, price in [("P10", "10"), ("P20", "20"), ("P30", "30")]:
+        repository.add(build_event(code=code, price=Decimal(price), starts_at=LATER))
+
+    assert search(db_session, min_price=Decimal("20")) == ["P20", "P30"]
+    assert search(db_session, max_price=Decimal("20")) == ["P10", "P20"]
+    assert search(db_session, min_price=Decimal("15"), max_price=Decimal("25")) == ["P20"]
