@@ -5,7 +5,7 @@ from datetime import datetime
 from decimal import Decimal
 
 from app.core.clock import Clock
-from app.core.errors import EventNotFoundError
+from app.core.errors import EventNotFoundError, InvalidSearchError
 from app.models.event import Event
 from app.repositories.event_filter import EventFilter
 from app.repositories.event_repository import EventRepository
@@ -52,6 +52,22 @@ def _clean(filters: EventFilter) -> EventFilter:
     )
 
 
+def _check_ranges(filters: EventFilter) -> None:
+    """Reject ranges whose lower bound is above the upper bound."""
+    if (
+        filters.date_from is not None
+        and filters.date_to is not None
+        and filters.date_from > filters.date_to
+    ):
+        raise InvalidSearchError("date_from must not be after date_to")
+    if (
+        filters.min_price is not None
+        and filters.max_price is not None
+        and filters.min_price > filters.max_price
+    ):
+        raise InvalidSearchError("min_price must not be greater than max_price")
+
+
 class EventService:
     """Business rules for events, free of any web framework."""
 
@@ -87,4 +103,6 @@ class EventService:
 
     def search(self, filters: EventFilter) -> list[Event]:
         """Return upcoming events matching the filters, soonest first."""
-        return self._events.search(self._clock.now(), _clean(filters))
+        cleaned = _clean(filters)
+        _check_ranges(cleaned)
+        return self._events.search(self._clock.now(), cleaned)
