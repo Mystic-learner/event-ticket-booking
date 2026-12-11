@@ -2,7 +2,7 @@ import pytest
 from sqlalchemy.orm import Session
 
 from app.core import errors
-from tests.support.bookings import add_user, build_booking_service
+from tests.support.bookings import add_user, booked_event, build_booking_service
 
 
 def test_cancelling_an_unknown_booking_is_refused(db_session: Session):
@@ -10,3 +10,13 @@ def test_cancelling_an_unknown_booking_is_refused(db_session: Session):
 
     with pytest.raises(errors.BookingNotFoundError):
         build_booking_service(db_session).cancel(user_id, 999)
+
+
+def test_only_the_owner_can_cancel(db_session: Session):
+    _, event, booking = booked_event(db_session)
+    other_id = add_user(db_session, "other@example.com")
+
+    with pytest.raises(errors.ForbiddenError):
+        build_booking_service(db_session).cancel(other_id, booking.id)
+
+    assert event.seats_available == 7
