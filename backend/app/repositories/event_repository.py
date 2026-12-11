@@ -1,5 +1,6 @@
 """Persistence of events."""
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models.event import Event
@@ -13,12 +14,14 @@ class EventRepository:
 
     def add(self, event: Event) -> Event:
         """Persist a new event and return it with its generated id."""
-        raise NotImplementedError
+        self._session.add(event)
+        self._session.flush()
+        return event
 
     def get_by_id(self, event_id: int) -> Event | None:
         """Find an event by primary key."""
-        raise NotImplementedError
+        return self._session.get(Event, event_id)
 
     def get_by_code(self, code: str) -> Event | None:
         """Find an event by its (uppercase) event code."""
-        raise NotImplementedError
+        return self._session.scalars(select(Event).where(Event.code == code)).first()
