@@ -13,8 +13,10 @@ class BookingRepository:
 
     def add(self, booking: Booking) -> Booking:
         """Persist a new booking and return it with its generated id."""
-        raise NotImplementedError
+        self._session.add(booking)
+        self._session.flush()
+        return booking
 
     def get_by_id(self, booking_id: int) -> Booking | None:
         """Find a booking by primary key."""
-        raise NotImplementedError
+        return self._session.get(Booking, booking_id)
