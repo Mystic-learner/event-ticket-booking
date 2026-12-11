@@ -26,7 +26,10 @@ $events = @(
     @{ code = 'SUFI-1'; name = 'Sufi Night'; venue = 'Open Air Amphitheatre'; category = 'concert'; starts_at = (At 60 20 30); price = 799; seats_available = 200 }
 )
 
-$existing = @(Invoke-RestMethod "$Base/api/events" -Headers $headers)
+# Windows PowerShell 5.1 can hand a JSON array back as ONE object; += flattens it either way.
+$response = Invoke-RestMethod "$Base/api/events" -Headers $headers
+$existing = @()
+foreach ($item in $response) { $existing += $item }
 foreach ($event in $events) {
     $match = $existing | Where-Object { $_.code -eq $event.code } | Select-Object -First 1
     if ($match) {
