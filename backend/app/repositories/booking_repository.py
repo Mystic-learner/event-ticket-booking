@@ -1,6 +1,6 @@
 """Persistence of bookings."""
 
-from sqlalchemy import update
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.models.booking import Booking, BookingStatus
@@ -38,4 +38,10 @@ class BookingRepository:
 
     def list_for_user(self, user_id: int) -> list[tuple[Booking, Event]]:
         """Return a user's bookings with their events, newest first."""
-        raise NotImplementedError
+        statement = (
+            select(Booking, Event)
+            .join(Event, Booking.event_id == Event.id)
+            .where(Booking.user_id == user_id)
+            .order_by(Booking.booked_at.desc(), Booking.id.desc())
+        )
+        return [(row.Booking, row.Event) for row in self._session.execute(statement)]
