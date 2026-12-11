@@ -24,6 +24,10 @@ class UserRepository:
             raise DuplicateEmailError() from error
         return user
 
+    def get_by_id(self, user_id: int) -> User | None:
+        """Find a user by primary key."""
+        return self._session.get(User, user_id)
+
     def get_by_email(self, email: str) -> User | None:
         """Find a user by email, ignoring case."""
         statement = select(User).where(func.lower(User.email) == email.lower())

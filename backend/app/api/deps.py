@@ -4,9 +4,11 @@ from collections.abc import Iterator
 from typing import Annotated
 
 from fastapi import Depends, Request
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.core.tokens import TokenService
+from app.models.user import User
 from app.repositories.user_repository import UserRepository
 from app.services.auth_service import AuthService
 
@@ -34,3 +36,15 @@ def get_token_service(request: Request) -> TokenService:
 
 
 TokenServiceDep = Annotated[TokenService, Depends(get_token_service)]
+
+bearer_scheme = HTTPBearer(auto_error=False)
+BearerDep = Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)]
+
+
+def get_current_user(credentials: BearerDep, tokens: TokenServiceDep, session: SessionDep) -> User:
+    """Resolve the user a Bearer token belongs to."""
+    claims = tokens.decode(credentials.credentials)
+    return UserRepository(session).get_by_id(claims.user_id)
+
+
+CurrentUserDep = Annotated[User, Depends(get_current_user)]

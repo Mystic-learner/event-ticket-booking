@@ -4,7 +4,7 @@ from http import HTTPStatus
 
 from fastapi import APIRouter
 
-from app.api.deps import AuthServiceDep, SessionDep, TokenServiceDep
+from app.api.deps import AuthServiceDep, CurrentUserDep, SessionDep, TokenServiceDep
 from app.models.user import User
 from app.schemas.auth import BEARER, LoginRequest, RegisterRequest, TokenResponse, UserResponse
 
@@ -28,3 +28,9 @@ def login(payload: LoginRequest, service: AuthServiceDep, tokens: TokenServiceDe
         token_type=BEARER,
         user=UserResponse.model_validate(user),
     )
+
+
+@router.get("/me", response_model=UserResponse)
+def me(user: CurrentUserDep) -> User:
+    """Return the account the Bearer token belongs to."""
+    return user
