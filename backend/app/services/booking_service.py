@@ -5,6 +5,7 @@ from app.core.errors import (
     BookingNotFoundError,
     EventAlreadyStartedError,
     EventNotFoundError,
+    ForbiddenError,
     NotEnoughSeatsError,
 )
 from app.models.booking import Booking, BookingStatus
@@ -45,6 +46,8 @@ class BookingService:
         booking = self._bookings.get_by_id(booking_id)
         if booking is None:
             raise BookingNotFoundError()
+        if booking.user_id != user_id:
+            raise ForbiddenError("You can only cancel your own bookings")
         event = self._events.get_by_id(booking.event_id)
         self._bookings.mark_cancelled(booking)
         self._events.release_seats(event, booking.tickets)
