@@ -48,3 +48,17 @@ def test_update_cannot_change_the_seat_count(client: TestClient, engine: Engine)
 
     assert response.status_code == 422
     assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+
+
+def test_update_rejects_a_code_used_by_another_event(client: TestClient, engine: Engine):
+    seed_event(engine, code="FIRST")
+    second_id = seed_event(engine, code="SECOND")
+    payload = event_payload(code="first")
+    del payload["seats_available"]
+
+    response = client.put(
+        f"/api/events/{second_id}", json=payload, headers=admin_headers(client, engine)
+    )
+
+    assert response.status_code == 409
+    assert response.json()["error"]["code"] == "DUPLICATE_EVENT_CODE"
