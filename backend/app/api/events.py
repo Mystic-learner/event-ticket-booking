@@ -42,3 +42,10 @@ def update_event(
     event = service.update(event_id, EventDetails(**payload.model_dump()))
     session.commit()
     return event
+
+
+@router.delete("/{event_id}", status_code=HTTPStatus.NO_CONTENT)
+def delete_event(event_id: int, _: AdminDep, service: EventServiceDep, session: SessionDep) -> None:
+    """Delete an event (admin only)."""
+    service.delete(event_id)
+    session.commit()

@@ -62,3 +62,7 @@ class EventService:
         if event is None:
             raise EventNotFoundError()
         return event
+
+    def delete(self, event_id: int) -> None:
+        """Delete an event."""
+        self._events.delete(self._events.get_by_id(event_id))

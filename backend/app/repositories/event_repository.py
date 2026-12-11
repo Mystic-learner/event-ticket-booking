@@ -46,3 +46,8 @@ class EventRepository:
             self._session.rollback()
             raise DuplicateEventCodeError() from error
         return event
+
+    def delete(self, event: Event) -> None:
+        """Remove an event."""
+        self._session.delete(event)
+        self._session.flush()
