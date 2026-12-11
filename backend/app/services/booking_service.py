@@ -1,7 +1,12 @@
 """Booking rules."""
 
 from app.core.clock import Clock
-from app.core.errors import EventAlreadyStartedError, EventNotFoundError, NotEnoughSeatsError
+from app.core.errors import (
+    BookingNotFoundError,
+    EventAlreadyStartedError,
+    EventNotFoundError,
+    NotEnoughSeatsError,
+)
 from app.models.booking import Booking, BookingStatus
 from app.repositories.booking_repository import BookingRepository
 from app.repositories.event_repository import EventRepository
@@ -38,6 +43,8 @@ class BookingService:
     def cancel(self, user_id: int, booking_id: int) -> Booking:
         """Cancel a booking and give its seats back."""
         booking = self._bookings.get_by_id(booking_id)
+        if booking is None:
+            raise BookingNotFoundError()
         event = self._events.get_by_id(booking.event_id)
         self._bookings.mark_cancelled(booking)
         self._events.release_seats(event, booking.tickets)
