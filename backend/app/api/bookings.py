@@ -27,3 +27,13 @@ def book_event(
     booking = service.book(user.id, event_id, payload.tickets)
     session.commit()
     return booking
+
+
+@router.post("/api/bookings/{booking_id}/cancel", response_model=BookingResponse)
+def cancel_booking(
+    booking_id: int, user: CurrentUserDep, service: BookingServiceDep, session: SessionDep
+) -> Booking:
+    """Cancel one of the signed-in user's bookings."""
+    booking = service.cancel(user.id, booking_id)
+    session.commit()
+    return booking
