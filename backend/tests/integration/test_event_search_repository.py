@@ -38,3 +38,12 @@ def test_percent_and_underscore_in_a_search_term_are_matched_literally(db_sessio
 
     assert search(db_session, name="%") == ["A"]
     assert search(db_session, name="a_b") == ["C"]
+
+
+def test_category_matches_exactly(db_session: Session):
+    repository = EventRepository(db_session)
+    repository.add(build_event(code="A", category="concert", starts_at=LATER))
+    repository.add(build_event(code="B", category="theatre", starts_at=LATER))
+    repository.add(build_event(code="C", category="concerto", starts_at=LATER))
+
+    assert search(db_session, category="concert") == ["A"]
