@@ -4,6 +4,7 @@ from sqlalchemy import update
 from sqlalchemy.orm import Session
 
 from app.models.booking import Booking, BookingStatus
+from app.models.event import Event
 
 
 class BookingRepository:
@@ -34,3 +35,7 @@ class BookingRepository:
             return False
         self._session.refresh(booking)
         return True
+
+    def list_for_user(self, user_id: int) -> list[tuple[Booking, Event]]:
+        """Return a user's bookings with their events, newest first."""
+        raise NotImplementedError
