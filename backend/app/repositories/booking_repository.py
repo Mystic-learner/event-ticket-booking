@@ -1,8 +1,9 @@
 """Persistence of bookings."""
 
+from sqlalchemy import update
 from sqlalchemy.orm import Session
 
-from app.models.booking import Booking
+from app.models.booking import Booking, BookingStatus
 
 
 class BookingRepository:
@@ -22,5 +23,14 @@ class BookingRepository:
         return self._session.get(Booking, booking_id)
 
     def mark_cancelled(self, booking: Booking) -> bool:
-        """Cancel a booking; return False if it was not confirmed."""
-        raise NotImplementedError
+        """Cancel with one conditional UPDATE; return False if it was not confirmed."""
+        statement = (
+            update(Booking)
+            .where(Booking.id == booking.id, Booking.status == BookingStatus.CONFIRMED.value)
+            .values(status=BookingStatus.CANCELLED.value)
+            .execution_options(synchronize_session=False)
+        )
+        if self._session.execute(statement).rowcount == 0:
+            return False
+        self._session.refresh(booking)
+        return True
