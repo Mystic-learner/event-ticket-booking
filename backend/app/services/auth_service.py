@@ -23,6 +23,10 @@ class AuthService:
         )
         return self._users.add(user)
 
+    def create_admin(self, name: str, email: str, password: str) -> User:
+        """Create an administrator account; only trusted tooling calls this."""
+        raise NotImplementedError
+
     def authenticate(self, email: str, password: str) -> User:
         """Return the user whose credentials match or raise InvalidCredentialsError."""
         user = self._users.get_by_email(email.strip().lower())
