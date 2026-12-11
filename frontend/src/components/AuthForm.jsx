@@ -27,7 +27,7 @@ export default function AuthForm({ title, fields, submitLabel, onSubmit, childre
 
   return (
     <main className="grid min-h-screen bg-bg lg:grid-cols-2">
-      <aside className="relative hidden overflow-hidden bg-linear-to-br from-teal-600 via-teal-800 to-slate-900 p-12 dark:from-amber-500 dark:via-orange-600 dark:to-rose-700 text-white lg:flex lg:flex-col lg:justify-between">
+      <aside className="relative hidden overflow-hidden bg-linear-to-br from-blue-800 via-blue-950 to-slate-950 p-12 dark:from-amber-500 dark:via-orange-600 dark:to-rose-700 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10" />
         <div className="pointer-events-none absolute -bottom-32 -left-16 h-96 w-96 rounded-full bg-black/15" />
         <div className="relative flex items-center gap-3">
