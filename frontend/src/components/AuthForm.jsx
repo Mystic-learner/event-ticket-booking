@@ -1,5 +1,12 @@
 import { useState } from 'react'
 import { inputClass, labelClass, primaryButton } from '../ui'
+import Icon from './Icon'
+
+const PERKS = [
+  'Search by name, venue, date or price',
+  'Instant booking confirmation',
+  'Cancel any time before the event starts',
+]
 
 export default function AuthForm({ title, fields, submitLabel, onSubmit, children }) {
   const [values, setValues] = useState({})
@@ -19,35 +26,59 @@ export default function AuthForm({ title, fields, submitLabel, onSubmit, childre
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-slate-100 p-4">
-      <p className="text-3xl font-extrabold tracking-tight text-indigo-700">Event Tickets</p>
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-sm space-y-5 rounded-2xl bg-white p-8 shadow-lg ring-1 ring-slate-200"
-      >
-        <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
-        {fields.map(({ name, label, ...input }) => (
-          <label key={name} className={labelClass}>
-            {label}
-            <input
-              {...input}
-              required
-              value={values[name] ?? ''}
-              onChange={(event) => setValues({ ...values, [name]: event.target.value })}
-              className={inputClass}
-            />
-          </label>
-        ))}
-        {error && (
-          <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
-            {error}
+    <main className="grid min-h-screen lg:grid-cols-2">
+      <aside className="relative hidden overflow-hidden bg-linear-to-br from-indigo-700 via-violet-700 to-fuchsia-600 p-12 text-white lg:flex lg:flex-col lg:justify-between">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10" />
+        <div className="pointer-events-none absolute -bottom-32 -left-16 h-96 w-96 rounded-full bg-fuchsia-400/20" />
+        <div className="relative flex items-center gap-3">
+          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white/20 backdrop-blur">
+            <Icon name="ticket" className="h-6 w-6" />
+          </span>
+          <span className="text-xl font-extrabold tracking-tight">Event Tickets</span>
+        </div>
+        <div className="relative space-y-8">
+          <p className="text-5xl font-extrabold leading-tight tracking-tight">
+            Your next night out starts here.
           </p>
-        )}
-        <button disabled={busy} className={`w-full ${primaryButton}`}>
-          {submitLabel}
-        </button>
-        {children}
-      </form>
+          <ul className="space-y-3 text-lg text-indigo-100">
+            {PERKS.map((perk) => (
+              <li key={perk} className="flex items-center gap-3">
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-white/20">
+                  <Icon name="check" className="h-4 w-4" />
+                </span>
+                {perk}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className="relative text-sm text-indigo-200">Concerts, theatre, conferences and more.</p>
+      </aside>
+      <section className="flex items-center justify-center bg-slate-50 p-6">
+        <form onSubmit={handleSubmit} className="w-full max-w-md space-y-5 rounded-3xl bg-white p-8 shadow-xl ring-1 ring-slate-200">
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">{title}</h1>
+          {fields.map(({ name, label, ...input }) => (
+            <label key={name} className={labelClass}>
+              {label}
+              <input
+                {...input}
+                required
+                value={values[name] ?? ''}
+                onChange={(event) => setValues({ ...values, [name]: event.target.value })}
+                className={inputClass}
+              />
+            </label>
+          ))}
+          {error && (
+            <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm font-medium text-red-700">
+              {error}
+            </p>
+          )}
+          <button disabled={busy} className={`w-full py-3 ${primaryButton}`}>
+            {submitLabel}
+          </button>
+          {children}
+        </form>
+      </section>
     </main>
   )
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { inputClass, labelClass, primaryButton, secondaryButton } from '../ui'
+import Icon from './Icon'
 
 const FIELDS = [
   ['name', 'Search name', 'text'],
@@ -39,7 +40,7 @@ export default function SearchForm({ onSearch }) {
     <form
       onSubmit={submit}
       aria-label="Search events"
-      className="grid gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:grid-cols-2 lg:grid-cols-4"
+      className="grid gap-4 rounded-3xl bg-white p-6 shadow-xl ring-1 ring-slate-200 sm:grid-cols-2 lg:grid-cols-4"
     >
       {FIELDS.map(([name, label, type]) => (
         <label key={name} className={labelClass}>
@@ -55,7 +56,10 @@ export default function SearchForm({ onSearch }) {
         </label>
       ))}
       <div className="flex items-end gap-2">
-        <button className={primaryButton}>Search</button>
+        <button className={`flex items-center gap-2 ${primaryButton}`}>
+          <Icon name="search" className="h-4 w-4" />
+          Search
+        </button>
         <button type="button" onClick={clear} className={secondaryButton}>
           Clear
         </button>
