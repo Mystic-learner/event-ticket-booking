@@ -15,6 +15,7 @@ from pydantic import (
 from app.models.event import (
     CATEGORY_MAX_LENGTH,
     CODE_MAX_LENGTH,
+    MAX_SEATS,
     NAME_MAX_LENGTH,
     VENUE_MAX_LENGTH,
 )
@@ -56,7 +57,7 @@ class EventFields(BaseModel):
 class CreateEventRequest(EventFields):
     """Payload for creating an event: the details plus the opening seat count."""
 
-    seats_available: int = Field(strict=True, ge=0)
+    seats_available: int = Field(strict=True, ge=0, le=MAX_SEATS)
 
 
 class EventResponse(BaseModel):
