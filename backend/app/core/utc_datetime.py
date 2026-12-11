@@ -1,6 +1,6 @@
 """Column type that stores and returns timezone-aware UTC datetimes."""
 
-from datetime import datetime
+from datetime import UTC, datetime
 
 from sqlalchemy import DateTime
 from sqlalchemy.engine import Dialect
@@ -17,10 +17,18 @@ class UtcDateTime(TypeDecorator[datetime]):
         self, value: datetime | None, dialect: Dialect | None
     ) -> datetime | None:
         """Convert an aware value to UTC before it is written."""
-        raise NotImplementedError
+        if value is None:
+            return None
+        if value.tzinfo is None:
+            raise ValueError("naive datetimes are not allowed; supply a timezone-aware value")
+        return value.astimezone(UTC)
 
     def process_result_value(
         self, value: datetime | None, dialect: Dialect | None
     ) -> datetime | None:
         """Return the stored value as an aware UTC datetime."""
-        raise NotImplementedError
+        if value is None:
+            return None
+        if value.tzinfo is None:
+            return value.replace(tzinfo=UTC)
+        return value.astimezone(UTC)
