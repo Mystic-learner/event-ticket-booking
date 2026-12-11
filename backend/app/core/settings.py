@@ -1,6 +1,9 @@
 """Application settings read from the environment."""
 
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from typing import Annotated
+
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 DEFAULT_JWT_SECRET = "development-only-secret-change-me-before-deploying"
 DEFAULT_DATABASE_URL = "postgresql+psycopg://ticketing:ticketing@localhost:5432/ticketing"
@@ -17,4 +20,12 @@ class Settings(BaseSettings):
     database_url: str = DEFAULT_DATABASE_URL
     jwt_secret: str = DEFAULT_JWT_SECRET
     access_token_expire_minutes: int = DEFAULT_TOKEN_LIFETIME_MINUTES
-    cors_origins: list[str] = [DEFAULT_CORS_ORIGIN]
+    cors_origins: Annotated[list[str], NoDecode] = [DEFAULT_CORS_ORIGIN]
+
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def split_comma_separated_origins(cls, value: object) -> object:
+        """Accept CORS_ORIGINS as a comma-separated string."""
+        if isinstance(value, str):
+            return [origin.strip() for origin in value.split(",") if origin.strip()]
+        return value
