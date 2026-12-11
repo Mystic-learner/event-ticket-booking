@@ -2,33 +2,33 @@ const POSTERS = {
   concert: {
     pattern: 'waves',
     gradients: [
-      'from-amber-500 via-orange-600 to-rose-700',
-      'from-fuchsia-600 via-purple-700 to-indigo-900',
-      'from-orange-500 via-red-600 to-purple-900',
+      'from-amber-700 via-orange-800 to-stone-950',
+      'from-purple-800 via-violet-900 to-slate-950',
+      'from-red-800 via-rose-900 to-stone-950',
     ],
   },
   theatre: {
     pattern: 'curtain',
     gradients: [
-      'from-rose-600 via-red-700 to-stone-900',
-      'from-red-700 via-rose-800 to-purple-950',
-      'from-pink-600 via-rose-700 to-stone-900',
+      'from-rose-800 via-red-900 to-stone-950',
+      'from-red-800 via-rose-950 to-stone-950',
+      'from-pink-800 via-rose-900 to-stone-950',
     ],
   },
   conference: {
     pattern: 'grid',
     gradients: [
-      'from-sky-600 via-blue-700 to-indigo-900',
-      'from-cyan-600 via-teal-700 to-slate-900',
-      'from-indigo-600 via-blue-800 to-slate-900',
+      'from-sky-800 via-blue-900 to-slate-950',
+      'from-teal-800 via-cyan-900 to-slate-950',
+      'from-indigo-800 via-blue-950 to-slate-950',
     ],
   },
   sports: {
     pattern: 'stripes',
     gradients: [
-      'from-emerald-500 via-teal-600 to-cyan-900',
-      'from-lime-600 via-green-700 to-emerald-900',
-      'from-teal-500 via-emerald-700 to-slate-900',
+      'from-emerald-800 via-green-900 to-slate-950',
+      'from-lime-800 via-green-900 to-stone-950',
+      'from-teal-800 via-emerald-900 to-slate-950',
     ],
   },
 }
@@ -36,9 +36,9 @@ const POSTERS = {
 const OTHER = {
   pattern: 'confetti',
   gradients: [
-    'from-amber-400 via-orange-500 to-red-700',
-    'from-violet-500 via-purple-600 to-fuchsia-800',
-    'from-yellow-500 via-amber-600 to-orange-800',
+    'from-amber-700 via-yellow-900 to-stone-950',
+    'from-slate-600 via-slate-800 to-slate-950',
+    'from-violet-800 via-purple-900 to-slate-950',
   ],
 }
 
@@ -78,4 +78,3 @@ export function iconFor(category) {
   const key = categoryKey(category)
   return key && Object.hasOwn(ICONS, key) ? ICONS[key] : 'ticket'
 }
-
