@@ -58,7 +58,7 @@ Source of truth: the Incubyte "TDD Kata: Event Ticket Booking System" brief. Upd
 | **Process and deliverables** | | |
 | Red-Green-Refactor history, high coverage | in progress | git log |
 | Co-authored-by trailer on every AI commit, two blank lines before it | in progress | git log |
-| README: explanation, setup (backend and frontend), screenshots, My AI Usage, test report | todo (6) | |
+| README: explanation, setup (backend and frontend), screenshots, My AI Usage, test report | in progress: screenshots and my own AI reflection are still to be added | README.md, docs/TEST_REPORT.md |
 | prompts/ holds the unedited chat history of every session | todo, export at each checkpoint | |
 | Fresh repo, first commit after receiving the assessment | done | git log |
 | Submission: public link or git bundle (verified) | todo (6) | |
