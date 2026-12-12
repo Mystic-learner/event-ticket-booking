@@ -17,7 +17,10 @@ from tests.support.clock import DEFAULT_START
 from tests.support.events import seed_event
 
 URL = os.environ.get("POSTGRES_TEST_URL")
-pytestmark = pytest.mark.skipif(not URL, reason="set POSTGRES_TEST_URL to run against PostgreSQL")
+pytestmark = [
+    pytest.mark.concurrency,
+    pytest.mark.skipif(not URL, reason="set POSTGRES_TEST_URL to run against PostgreSQL"),
+]
 
 BUYERS = 20
 SEATS = 5
