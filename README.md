@@ -216,7 +216,7 @@ prompts/               unedited AI chat history
 
 - I wrote the master prompt that fixed the stack, the domain rules, the security rules, the TDD and commit conventions, and the priorities for the day.
 - I ran every command myself on Windows and worked through the real failures: a missing Python launcher, the `gc` alias clash, a seed script that broke on Windows PowerShell 5.1, and formatter errors.
-- I reviewed every visible change as a user and rejected what I did not like: an AI-proposed avatar menu that hid the theme toggle and Log out (I had it reverted), over-saturated poster colours, a cluttered login page and decorative waves.
+- I reviewed every visible change as a user and rejected what I did not like: an AI-proposed avatar menu that hid the theme toggle and Log out (I had it reverted), over-saturated poster colours, a cluttered login page and decorative waves. When the AI repeated the same mistakes, or a few tests kept failing, I pushed back until they were fixed properly instead of accepting workarounds. I also refined my original prompt as the project went on.
 - I checked the results against the brief using test counts, coverage and an audit of the repository.
 - Where an AI-written commit message says "I decided", I approved the AI's proposal. Please read it that way.
 
