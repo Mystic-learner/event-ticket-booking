@@ -46,7 +46,14 @@ def parse_pytest(output: str) -> SuiteResult:
 
 
 def parse_vitest(output: str) -> SuiteResult:
-    raise NotImplementedError
+    """Read the counts from the 'Tests' line of a Vitest run."""
+    text = _clean(output)
+    tests = next((line for line in text.splitlines() if line.strip().startswith("Tests ")), "")
+    return SuiteResult(
+        passed=_count(tests, "passed"),
+        failed=_count(tests, "failed"),
+        skipped=_count(tests, "skipped"),
+    )
 
 
 def render_report(
