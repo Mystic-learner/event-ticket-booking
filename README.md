@@ -184,7 +184,7 @@ prompts/               unedited AI chat history
 
 ## Process
 
-- Test-driven: each behaviour starts with a failing test (`test: ... (red)`), then the smallest change that passes (`feat: ... (green)`), then cleanup in `refactor:` commits. The git history shows the rhythm.
+- Test-driven: each behaviour starts with a failing test (`test: ... (red)`), then the smallest change that passes (`feat: ... (green)`), then cleanup in `refactor:` commits where a step needed it (most did not, so there are few). The git history shows the red and green rhythm.
 - Every commit that involved AI carries a `Co-authored-by` trailer after two blank lines. The commit body says what the AI produced and what was decided.
 - [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) maps each requirement in the brief to a named test. [docs/DECISIONS.md](docs/DECISIONS.md) records design decisions and what was left out.
 
@@ -197,12 +197,9 @@ prompts/               unedited AI chat history
 
 ## My AI Usage
 
-> **CHECK:** edit this section until every line matches what you actually did. Delete this note when done.
-
 ### Tools
 
-- **Claude (Anthropic)**, through claude.ai chat sessions, for the whole project. Every session is exported unedited in [`prompts/`](prompts/).
-- If you used any other AI tool, name it here and say what it was used for.
+- **Claude (Anthropic)**, through claude.ai chat sessions, for the whole project. The chat history is in [`prompts/`](prompts/) as unedited share links.
 
 ### How I used it
 
@@ -222,6 +219,4 @@ prompts/               unedited AI chat history
 
 ### Reflection
 
-> **DRAFT: rewrite this in your own words before submitting.**
-
-AI made the test-first rhythm practical in a one-day window: it wrote the failing test and the smallest passing change for each step, while I ran the commands and checked the results. It was also quick at finding tooling problems. The risks were trusting generated code too easily and unrequested changes, such as the avatar menu that replaced a header I liked, so I reviewed every visible change and asked for it to be reverted when it was not what I wanted.
+The AI saved me the most time on the test-first rhythm: it wrote the failing test and the smallest passing change for each step, while I ran every command and checked the output. It also got things wrong. It changed my header into an avatar menu without asking, which hid the theme toggle and Log out, so I had it reverted. Setup was slow at the start because of a missing Python launcher and a PowerShell alias that shadowed my commit helper, and a local Windows PostgreSQL on port 5432 broke my first concurrency run. I caught a script that built my submission bundle from an unfinished repo, and I checked that the screenshots matched their file names. Next time I would ask the AI to confirm before changing anything I can already see, and I would check the environment (Python, ports, aliases) before starting.
